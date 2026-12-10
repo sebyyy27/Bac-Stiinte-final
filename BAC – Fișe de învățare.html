@@ -59,6 +59,14 @@ h1   { font-size: 1.8rem; margin: 6px 0 12px; }
 .subtabs button[aria-selected="true"] { background: var(--ac); border-color: var(--ac); }
 
 /* ============================================================
+   CSS 4b – ESEURILE UNEI OPERE (listă, fiecare cu titlul lui)
+   ============================================================ */
+.eseu-tabs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.eseu-tabs button { text-align: left; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--bd);
+  background: var(--sf); color: var(--tx); font: 600 .88rem system-ui, sans-serif; cursor: pointer; }
+.eseu-tabs button[aria-selected="true"] { border-color: var(--ac); box-shadow: inset 5px 0 0 var(--ac); }
+
+/* ============================================================
    CSS 5 – CASETA CU EȘEUL ȘI TRUCUL
    ============================================================ */
 .info { background: var(--sf); border: 1px solid var(--bd); border-radius: 16px; padding: 10px 16px; margin: 10px 0; }
@@ -109,6 +117,9 @@ th { background: var(--bx); }
 <!-- ===== SUBTABURI (titlurile operelor) ===== -->
 <div class="subtabs" id="subtabs"></div>
 
+<!-- ===== ESEURILE OPEREI (unul sau mai multe) ===== -->
+<div class="eseu-tabs" id="eseuTabs"></div>
+
 <!-- ===== EȘEUL + TRUCUL ===== -->
 <div class="info" id="info"></div>
 
@@ -126,12 +137,14 @@ th { background: var(--bx); }
 /* ################################################################
    PARTEA 1 – CONȚINUT (AICI EDITEZI TEXTELE)
    ----------------------------------------------------------------
+   Fiecare operă = un bloc, cu unul sau mai multe ESEURI; fiecare eseu are cardurile lui.
    Fiecare operă = un bloc. Fiecare card are câmpurile:
      titlu     – numele părții (Introducere, Tema...)
      eticheta  – nota mică din dreapta (ex.: „2 p.”)
      rezumat   – ce scrii în acea parte
      reper     – citatul sau ideea-cheie (poți lăsa "")
      dezvolta  – ce trebuie dezvoltat în eseu
+   La nivel de operă există și câmpul pdf: numele fișierului (sau o listă de fișiere) pentru butonul „Deschide PDF”.
    Ca să adaugi un card: copiază un bloc { ... }, pune virgulă între ele.
    ################################################################ */
 
@@ -141,51 +154,57 @@ th { background: var(--bx); }
 const MELANCOLIE = {
   id: "melancolie",
   titlu: "„Melancolie” – Tudor Arghezi",
-  pdf: "Melancolie_Arghezi_eseu.pdf",
-  eseuri: ["Particularitățile unei poezii moderniste / de Tudor Arghezi"],
+  pdf: "eseuri/Melancolie_Arghezi_eseu.pdf",
   truc: "<b>Arghezi · modernism</b> Truc: lac, ore, jind.",
-  carduri: [
+  eseuri: [
+
+    // ---------- ESEUL 1 ----------
     {
-      titlu: "Introducere",
-      eticheta: "debut 1927",
-      rezumat: "Arghezi debutează în 1927 cu „Cuvinte potrivite” și devine un reprezentant strălucit al modernismului. În lirica erotică, drama vine din prezența iubitei, nu din absență.",
-      reper: "„Cuvinte potrivite”, 1927",
-      dezvolta: "debutul, volumele următoare, universul poetic"
-    },
-    {
-      titlu: "Tema și titlul",
-      eticheta: "2 p. + 3 p.",
-      rezumat: "Tema: iubirea și preferința pentru păstrarea iluziei. Titlul (substantiv comun) denumește tristețe amestecată cu visare și dorință de izolare.",
-      reper: "melancolie = așteptare zadarnică",
-      dezvolta: "tema se vede din paradoxul final; titlul se leagă de secvența a III-a"
-    },
-    {
-      titlu: "Trăsături moderniste",
-      eticheta: "2 trăsături",
-      rezumat: "1) Reinterpretarea temei erotice: suferința vine din prezența iubitei (spre deosebire de „Lacul”, la Eminescu). 2) Metafore complexe, asocieri surprinzătoare.",
-      reper: "„Și-aș voi să mi se pară” · „Orele și-au împletit/ Firul lor cu firul mare”",
-      dezvolta: "comparația cu „Lacul” eminescian; paralela cu „Creion”"
-    },
-    {
-      titlu: "Lirism subiectiv",
-      eticheta: "compoziție",
-      rezumat: "Discurs confesiv; mărci: verbe și pronume la persoana I.",
-      reper: "„am luat”, „să mi se pară”",
-      dezvolta: "enumeră verbele și pronumele de persoana I"
-    },
-    {
-      titlu: "Structură: 3 secvențe",
-      eticheta: "3 catrene",
-      rezumat: "I: cadrul (lacul, înserarea; metafora oglindirii). II: dorința crește în absență; orele = timp profan, „firul mare” = eternitate. III: iubita apare, dorința devine regret („jind”).",
-      reper: "„Își petrece steaua acul” · „simt un jind”",
-      dezvolta: "3 imagini: lacul, orele, jindul; legătura cu Eminescu"
-    },
-    {
-      titlu: "Prozodie și concluzie",
-      eticheta: "final",
-      rezumat: "Rimă încrucișată, ritm trohaic, 8 silabe. Bărbatul vrea să păstreze imaginea ideală a femeii.",
-      reper: "„Logodnică de-a pururi, soție niciodată” („Cântare”)",
-      dezvolta: "muzicalitatea: rime masculine și feminine = oscilare; citatul din „Cântare”"
+      titlu: "Particularitățile unei poezii moderniste / de Tudor Arghezi",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "debut 1927",
+          rezumat: "Arghezi debutează în 1927 cu „Cuvinte potrivite” și devine un reprezentant strălucit al modernismului. În lirica erotică, drama vine din prezența iubitei, nu din absență.",
+          reper: "„Cuvinte potrivite”, 1927",
+          dezvolta: "debutul, volumele următoare, universul poetic"
+        },
+        {
+          titlu: "Tema și titlul",
+          eticheta: "2 p. + 3 p.",
+          rezumat: "Tema: iubirea și preferința pentru păstrarea iluziei. Titlul (substantiv comun) denumește tristețe amestecată cu visare și dorință de izolare.",
+          reper: "melancolie = așteptare zadarnică",
+          dezvolta: "tema se vede din paradoxul final; titlul se leagă de secvența a III-a"
+        },
+        {
+          titlu: "Trăsături moderniste",
+          eticheta: "2 trăsături",
+          rezumat: "1) Reinterpretarea temei erotice: suferința vine din prezența iubitei (spre deosebire de „Lacul”, la Eminescu). 2) Metafore complexe, asocieri surprinzătoare.",
+          reper: "„Și-aș voi să mi se pară” · „Orele și-au împletit/ Firul lor cu firul mare”",
+          dezvolta: "comparația cu „Lacul” eminescian; paralela cu „Creion”"
+        },
+        {
+          titlu: "Lirism subiectiv",
+          eticheta: "compoziție",
+          rezumat: "Discurs confesiv; mărci: verbe și pronume la persoana I.",
+          reper: "„am luat”, „să mi se pară”",
+          dezvolta: "enumeră verbele și pronumele de persoana I"
+        },
+        {
+          titlu: "Structură: 3 secvențe",
+          eticheta: "3 catrene",
+          rezumat: "I: cadrul (lacul, înserarea; metafora oglindirii). II: dorința crește în absență; orele = timp profan, „firul mare” = eternitate. III: iubita apare, dorința devine regret („jind”).",
+          reper: "„Își petrece steaua acul” · „simt un jind”",
+          dezvolta: "3 imagini: lacul, orele, jindul; legătura cu Eminescu"
+        },
+        {
+          titlu: "Prozodie și concluzie",
+          eticheta: "final",
+          rezumat: "Rimă încrucișată, ritm trohaic, 8 silabe. Bărbatul vrea să păstreze imaginea ideală a femeii.",
+          reper: "„Logodnică de-a pururi, soție niciodată” („Cântare”)",
+          dezvolta: "muzicalitatea: rime masculine și feminine = oscilare; citatul din „Cântare”"
+        }
+      ]
     }
   ]
 };
@@ -193,377 +212,920 @@ const MELANCOLIE = {
 /* ============================================================
    2. „EU NU STRIVESC COROLA DE MINUNI A LUMII” – LUCIAN BLAGA
    ============================================================ */
-const BLAGA = {
-  id: "blaga",
+const BLAGA_STRIVESC = {
+  id: "blaga_strivesc",
   titlu: "„Eu nu strivesc corola de minuni a lumii” – Lucian Blaga",
-  pdf: "Eu nu strivesc corola de minuni a lumii_eseu.pdf",
-  eseuri: ["Particularitățile unei poezii moderniste", "Tema și viziunea dintr-o poezie de Lucian Blaga", "Particularitățile unei poezii de Lucian Blaga"],
+  pdf: "eseuri/Eu nu strivesc corola de minuni a lumii_eseu.pdf",
   truc: "<b>Eu nu strivesc… · modernism</b> Truc: eu – alții, lumina mea – lumina altora.",
-  carduri: [
+  eseuri: [
+
+    // ---------- ESEUL 1 ----------
     {
-      titlu: "Introducere",
-      eticheta: "1919",
-      rezumat: "Volumul de debut „Poemele luminii” (1919), cu vers liber și metafore complexe. Blaga e și filosof („Trilogia cunoașterii”).",
-      reper: "„Poemele luminii”",
-      dezvolta: "volumele următoare, „Trilogia cunoașterii”"
-    },
-    {
-      titlu: "Trăsături moderniste",
-      eticheta: "6 p.",
-      rezumat: "Modernism (Lovinescu, sincronizarea cu Europa). Trăsături: vers liber și ingambament; intelectualizarea poeziei (cunoaștere poetică vs. rațională); ambiguitate; metafore complexe; strofă neregulată.",
-      reper: "„Eu nu strivesc corola de minuni a lumii/ și nu ucid/ cu mintea tainele”",
-      dezvolta: "definește versul liber, ingambamentul, intelectualizarea, cu citat"
-    },
-    {
-      titlu: "Tema",
-      eticheta: "2 p.",
-      rezumat: "Atitudinea poetică în fața tainelor universului; artă poetică, alături de „Testament” și „Joc secund”.",
-      reper: "arta poetică (program literar)",
-      dezvolta: "poezia ca program literar, alături de „Testament” și „Joc secund”"
-    },
-    {
-      titlu: "Titlul",
-      eticheta: "3 p.",
-      rezumat: "Metaforă complexă într-un enunț. „Eu” în față = atitudine subiectivă. „corola de minuni” = perfecțiune, absolut, sacru; „nu strivesc” = refuzul de a anula misterul.",
-      reper: "„corola de minuni a lumii”",
-      dezvolta: "explică fiecare element al metaforei din titlu"
-    },
-    {
-      titlu: "Structură: 3 secvențe",
-      eticheta: "idei poetice",
-      rezumat: "I: refuzul de a anula misterul; enumerația („flori” = viață, „ochi” = cunoaștere, „buze” = iubire, rostire, „morminte” = moarte). II: antiteza eu–alții, „lumina mea” (cunoaștere luciferică) vs. „lumina altora” (paradisiacă); „sporesc”–„sugrumă”; comparația cu luna. III: concluzia, cu „căci”.",
-      reper: "„căci eu iubesc/ și flori, și ochi, și buze, și morminte”",
-      dezvolta: "cunoașterea luciferică vs. paradisiacă; antiteza gramatical, lexical, morfologic"
-    },
-    {
-      titlu: "Lirism subiectiv",
-      eticheta: "încheiere",
-      rezumat: "Mărci: persoana I („nu strivesc”, „iubesc”, „lumina mea”). „Calea mea” = destinul poetic. Câmp lexical al misterului: „taină”, „vrajă”, „mister”.",
-      reper: "„calea mea”",
-      dezvolta: "câmpul lexical al misterului"
+      titlu: "Particularitățile unei poezii moderniste · Tema și viziunea dintr-o poezie de Lucian Blaga · Particularitățile unei poezii de Lucian Blaga",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "1919",
+          rezumat: "Volumul de debut „Poemele luminii” (1919), cu vers liber și metafore complexe. Blaga e și filosof („Trilogia cunoașterii”).",
+          reper: "„Poemele luminii”",
+          dezvolta: "volumele următoare, „Trilogia cunoașterii”"
+        },
+        {
+          titlu: "Trăsături moderniste",
+          eticheta: "6 p.",
+          rezumat: "Modernism (Lovinescu, sincronizarea cu Europa). Trăsături: vers liber și ingambament; intelectualizarea poeziei (cunoaștere poetică vs. rațională); ambiguitate; metafore complexe; strofă neregulată.",
+          reper: "„Eu nu strivesc corola de minuni a lumii/ și nu ucid/ cu mintea tainele”",
+          dezvolta: "definește versul liber, ingambamentul, intelectualizarea, cu citat"
+        },
+        {
+          titlu: "Tema",
+          eticheta: "2 p.",
+          rezumat: "Atitudinea poetică în fața tainelor universului; artă poetică, alături de „Testament” și „Joc secund”.",
+          reper: "arta poetică (program literar)",
+          dezvolta: "poezia ca program literar, alături de „Testament” și „Joc secund”"
+        },
+        {
+          titlu: "Titlul",
+          eticheta: "3 p.",
+          rezumat: "Metaforă complexă într-un enunț. „Eu” în față = atitudine subiectivă. „corola de minuni” = perfecțiune, absolut, sacru; „nu strivesc” = refuzul de a anula misterul.",
+          reper: "„corola de minuni a lumii”",
+          dezvolta: "explică fiecare element al metaforei din titlu"
+        },
+        {
+          titlu: "Structură: 3 secvențe",
+          eticheta: "idei poetice",
+          rezumat: "I: refuzul de a anula misterul; enumerația („flori” = viață, „ochi” = cunoaștere, „buze” = iubire, rostire, „morminte” = moarte). II: antiteza eu–alții, „lumina mea” (cunoaștere luciferică) vs. „lumina altora” (paradisiacă); „sporesc”–„sugrumă”; comparația cu luna. III: concluzia, cu „căci”.",
+          reper: "„căci eu iubesc/ și flori, și ochi, și buze, și morminte”",
+          dezvolta: "cunoașterea luciferică vs. paradisiacă; antiteza gramatical, lexical, morfologic"
+        },
+        {
+          titlu: "Lirism subiectiv",
+          eticheta: "încheiere",
+          rezumat: "Mărci: persoana I („nu strivesc”, „iubesc”, „lumina mea”). „Calea mea” = destinul poetic. Câmp lexical al misterului: „taină”, „vrajă”, „mister”.",
+          reper: "„calea mea”",
+          dezvolta: "câmpul lexical al misterului"
+        }
+      ]
     }
   ]
 };
 
 /* ============================================================
-   3. „PLUMB” – GEORGE BACOVIA
+   3. „LUMINA” – LUCIAN BLAGA
+   ============================================================ */
+const LUMINA = {
+  id: "lumina",
+  titlu: "„Lumina” – Lucian Blaga",
+  truc: "<b>Blaga · modernism</b> Truc: lumina = iubirea + lumina primordială. Structură circulară.",
+  eseuri: [
+
+    // ---------- ESEUL 1 ----------
+    {
+      titlu: "Particularitățile unei poezii moderniste / de Lucian Blaga („Lumina”)",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "1919",
+          rezumat: "„Poemele luminii” (1919), imediat după Primul Război Mondial, aduce noutatea formulei: vers liber și metafore complexe. În viziunea lui Blaga, universul sensibil e manifestarea unei existențe sacre, mai ales în lumină.",
+          reper: "„Poemele luminii”",
+          dezvolta: "volumele următoare"
+        },
+        {
+          titlu: "Trăsături moderniste",
+          eticheta: "6 p.",
+          rezumat: "Modernismul (Lovinescu). Vers liber și ingambament; majusculă doar la început de enunț. Ambiguitate și incertitudine: „oare”, „cine știe?”, „poate”, interogații care pun sub semnul întrebării percepțiile.",
+          reper: "„Lumina ce-o simt/ năvălindu-mi în piept când te văd”",
+          dezvolta: "două trăsături cu citat"
+        },
+        {
+          titlu: "Tema",
+          eticheta: "2 p.",
+          rezumat: "Iubirea ca sentiment divin și proiecție cosmică. Cheie de interpretare: poemele din volum au fost inițial declarații de dragoste către viitoarea soție.",
+          reper: "iubirea = sentiment divin",
+          dezvolta: "relația dintre poezie și biografie"
+        },
+        {
+          titlu: "Titlul",
+          eticheta: "3 p.",
+          rezumat: "Titlu sintetic: „lumina” e în concordanță cu „Poemele luminii”. Metafora luminii are dublă semnificație: lumina primordială și sentimentul iubirii.",
+          reper: "dublă semnificație",
+          dezvolta: "metafora luminii"
+        },
+        {
+          titlu: "Secvența I (strofele 1 și 5)",
+          eticheta: "idei poetice",
+          rezumat: "Monolog liric adresat iubitei, construcție circulară. Prima strofă e o amplă interogație; „lumina” apare de trei ori, în poziții simetrice. Lumina = bucuria îndrăgostitului și lumina primordială, „creată în ziua dintâi”.",
+          reper: "„lumina/ creată în ziua dintâi”",
+          dezvolta: "ambiguitatea metaforei"
+        },
+        {
+          titlu: "Secvența a II-a (strofele 2–3)",
+          eticheta: "idei poetice",
+          rezumat: "Tablou cosmogonic, de inspirație biblică și indiană. Antiteza întuneric–lumină; porunca „Să fie lumină!”; Cuvântul divin = „Nepătrunsul”. Starea anterioară e statică; lumina aduce dinamism. Enumerația din final: sentimentele care dau culoare lumii.",
+          reper: "„Nimicul zăcea-n agonie”",
+          dezvolta: "antiteza și enumerația"
+        },
+        {
+          titlu: "Secvența a III-a (strofa a 4-a)",
+          eticheta: "idei poetice",
+          rezumat: "Interogație retorică de două versuri, legătură între monolog și tabloul cosmogonic. Ambiguă: lumina nu a pierit, dar nu mai e percepută la fel, sau umanitatea a pierdut contactul cu Demiurgul.",
+          reper: "„Dar unde-a pierit orbitoarea/ lumină de-atunci – cine știe?”",
+          dezvolta: "cele două interpretări"
+        },
+        {
+          titlu: "Final și încheiere",
+          eticheta: "final",
+          rezumat: "Secvența finală închide simetric: dragostea e un „ultim strop” din lumina primordială. Vocativul „minunato” o așază pe iubită într-un plan sacru; erosul păstrează ecouri ale realității sacre (cf. Dante).",
+          reper: "„ultimul strop/ din lumina creată în ziua dintâi”",
+          dezvolta: "echivalența lumină – iubire"
+        }
+      ]
+    }
+  ]
+};
+
+/* ============================================================
+   4. „PLUMB” – GEORGE BACOVIA
    ============================================================ */
 const PLUMB = {
   id: "plumb",
   titlu: "„Plumb” – George Bacovia",
-  pdf: "Plumb_eseu (1).pdf",
-  eseuri: ["Particularitățile unei poezii simboliste / de George Bacovia"],
+  pdf: "eseuri/Plumb_eseu (1).pdf",
   truc: "<b>Bacovia · simbolism</b> Truc: cavou, iubire moartă, aripi de plumb.",
-  carduri: [
+  eseuri: [
+
+    // ---------- ESEUL 1 ----------
     {
-      titlu: "Introducere",
-      eticheta: "simbolism",
-      rezumat: "Simbolismul exprimă stări nelămurite prin simboluri și sugestie. Bacovia: singurătate sumbră, spațiu închis, lume fără transcendență. Volumul „Plumb” (1916).",
-      reper: "„Plumb”, 1916",
-      dezvolta: "definește simbolismul și universul bacovian"
-    },
-    {
-      titlu: "Titlul",
-      eticheta: "3 p.",
-      rezumat: "Titlu sintetic: simbolul „plumb” = angoasă, atmosferă sufocantă, monotonie, închiderea spațiului existențial.",
-      reper: "plumb = angoasă, monotonie",
-      dezvolta: "simbolul din titlu; poezia deschide volumul"
-    },
-    {
-      titlu: "Trăsături simboliste",
-      eticheta: "6 p.",
-      rezumat: "Încadrare + 2 trăsături: cultivarea simbolului (repetarea lui „plumb”) și sugestia/ambiguitatea (versul poate însemna moartea iubitei sau a iubirii). Alte trăsături: tema singurătății, cromatica, repetiția.",
-      reper: "„Dormea întors amorul meu de plumb”",
-      dezvolta: "explică sugestia: două sensuri posibile"
-    },
-    {
-      titlu: "Tema și lirismul",
-      eticheta: "2 p.",
-      rezumat: "Condiția umană: singurătatea într-o lume ostilă; lumea exterioară proiectează universul interior. Lirism subiectiv: „stam”, „am început”, „amorul meu”.",
-      reper: "„stam”, „să strig”",
-      dezvolta: "lumea exterioară proiectează lumea interioară"
-    },
-    {
-      titlu: "Structură: 2 secvențe",
-      eticheta: "2 catrene",
-      rezumat: "I: spațiu închis, cavou: „sicriele de plumb”, „funerar vestmânt”, „coroanele de plumb” (scârțâitul = lipsă de armonie). II: moartea afectivității (Eros și Thanatos); comunicarea e imposibilă; final: căderea, „aripile de plumb”.",
-      reper: "„Și-i atârnau aripile de plumb.”",
-      dezvolta: "verbul „a dormi” în ambele secvențe; cavoul"
-    },
-    {
-      titlu: "Elemente de compoziție",
-      eticheta: "3 p. + 3 p.",
-      rezumat: "Repetiția epitetului „de plumb”; imperfectul (neîmplinire); punctele de suspensie; paralelismul sintactic al strofelor; rima îmbrățișată și rimele închise.",
-      reper: "arta poetică, opusă romantismului",
-      dezvolta: "fiecare figură de stil, cu efectul ei"
-    },
-    {
-      titlu: "Concluzie",
-      eticheta: "final",
-      rezumat: "Angoasă și spleen într-o lume în care evadarea e imposibilă; prin sugestie și ambiguitate, Bacovia deschide drumul liricii moderne.",
-      reper: "sugestie + ambiguitate",
-      dezvolta: "relația cu arta poetică și opoziția față de lirica romantică"
+      titlu: "Particularitățile unei poezii simboliste · Elemente de structură și de compoziție · Tema și viziunea despre lume (George Bacovia)",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "simbolism",
+          rezumat: "Simbolismul exprimă stări nelămurite prin simboluri și sugestie. Bacovia: singurătate sumbră, spațiu închis, lume fără transcendență. Volumul „Plumb” (1916).",
+          reper: "„Plumb”, 1916",
+          dezvolta: "definește simbolismul și universul bacovian"
+        },
+        {
+          titlu: "Titlul",
+          eticheta: "3 p.",
+          rezumat: "Titlu sintetic: simbolul „plumb” = angoasă, atmosferă sufocantă, monotonie, închiderea spațiului existențial.",
+          reper: "plumb = angoasă, monotonie",
+          dezvolta: "simbolul din titlu; poezia deschide volumul"
+        },
+        {
+          titlu: "Trăsături simboliste",
+          eticheta: "6 p.",
+          rezumat: "Încadrare + 2 trăsături: cultivarea simbolului (repetarea lui „plumb”) și sugestia/ambiguitatea (versul poate însemna moartea iubitei sau a iubirii). Alte trăsături: tema singurătății, cromatica, repetiția.",
+          reper: "„Dormea întors amorul meu de plumb”",
+          dezvolta: "explică sugestia: două sensuri posibile"
+        },
+        {
+          titlu: "Tema și lirismul",
+          eticheta: "2 p.",
+          rezumat: "Condiția umană: singurătatea într-o lume ostilă; lumea exterioară proiectează universul interior. Lirism subiectiv: „stam”, „am început”, „amorul meu”.",
+          reper: "„stam”, „să strig”",
+          dezvolta: "lumea exterioară proiectează lumea interioară"
+        },
+        {
+          titlu: "Structură: 2 secvențe",
+          eticheta: "2 catrene",
+          rezumat: "I: spațiu închis, cavou: „sicriele de plumb”, „funerar vestmânt”, „coroanele de plumb” (scârțâitul = lipsă de armonie). II: moartea afectivității (Eros și Thanatos); comunicarea e imposibilă; final: căderea, „aripile de plumb”.",
+          reper: "„Și-i atârnau aripile de plumb.”",
+          dezvolta: "verbul „a dormi” în ambele secvențe; cavoul"
+        },
+        {
+          titlu: "Elemente de compoziție",
+          eticheta: "3 p. + 3 p.",
+          rezumat: "Repetiția epitetului „de plumb”; imperfectul (neîmplinire); punctele de suspensie; paralelismul sintactic al strofelor; rima îmbrățișată și rimele închise.",
+          reper: "arta poetică, opusă romantismului",
+          dezvolta: "fiecare figură de stil, cu efectul ei"
+        },
+        {
+          titlu: "Concluzie",
+          eticheta: "final",
+          rezumat: "Angoasă și spleen într-o lume în care evadarea e imposibilă; prin sugestie și ambiguitate, Bacovia deschide drumul liricii moderne.",
+          reper: "sugestie + ambiguitate",
+          dezvolta: "relația cu arta poetică și opoziția față de lirica romantică"
+        }
+      ]
     }
   ]
 };
 
 /* ============================================================
-   4. „RIGA CRYPTO ȘI LAPONA ENIGEL” – ION BARBU
+   5. „RIGA CRYPTO ȘI LAPONA ENIGEL” – ION BARBU
    ============================================================ */
 const RIGA_CRYPTO = {
   id: "riga_crypto",
   titlu: "„Riga Crypto și lapona Enigel” – Ion Barbu",
-  pdf: "Riga Crypto și lapona Enigel_eseu.pdf",
-  eseuri: ["Particularitățile unei poezii moderniste / de Ion Barbu"],
+  pdf: "eseuri/Riga Crypto și lapona Enigel_eseu.pdf",
   truc: "<b>Barbu · modernism</b> Truc: Crypto jos, Enigel sus, soarele-înțelept.",
-  carduri: [
+  eseuri: [
+
+    // ---------- ESEUL 1 ----------
     {
-      titlu: "Introducere și tema",
-      eticheta: "1930",
-      rezumat: "Barbu: poezia „prelungire a geometriei”, lirism pur, obiectiv. „Joc secund” (1930), etapa baladic-orientală. „Luceafăr întors”: drama cunoașterii pe fundal de poveste de iubire între ființe incompatibile.",
-      reper: "„Joc secund”, 1930",
-      dezvolta: "etapa baladic-orientală; critica îl numește „Luceafăr întors”"
-    },
-    {
-      titlu: "Trăsături moderniste",
-      eticheta: "2 trăsături",
-      rezumat: "Poezia de cunoaștere (Crypto = dionisiac, Enigel = apolinic) și limbajul inovator: Crypto = criptogame + ascuns; Enigel (suedeză) = înger.",
-      reper: "„Crai Crypto, inimă ascunsă”",
-      dezvolta: "explică termenii dionisiac și apolinic"
-    },
-    {
-      titlu: "Titlul și lirismul obiectiv",
-      eticheta: "compoziție",
-      rezumat: "Titlu din numele protagoniștilor, ca „Romeo și Julieta”; personaje antagonice. Lirism obiectiv: idei exprimate indirect, prin personaje simbolice.",
-      reper: "senzorial vs. absolut",
-      dezvolta: "relația de opoziție dintre membrii cuplului"
-    },
-    {
-      titlu: "Structură: ramă și portrete",
-      eticheta: "antiteze",
-      rezumat: "Prolog (strofele 1–4): menestrelul și „nuntașul fruntaș” = povestire în ramă. Crypto: static, la umbră, telurică. Enigel: dinamică, drum nord–sud spre „Soarele-înțelept”; întâlnire în vis; refuz; Crypto, transformat de soare într-o ciupercă otrăvitoare, se însoțește cu măselarița.",
-      reper: "„măsălarița-mireasă”",
-      dezvolta: "portretele prin antiteză și drumul inițiatic"
-    },
-    {
-      titlu: "Comparație și prozodie",
-      eticheta: "final",
-      rezumat: "„Luceafărul”: personaje din lumi diferite; se însoțesc cei de aceeași esență; la Barbu femeia e ființa superioară. Prozodie clasică, 4–8 silabe, rime interioare.",
-      reper: "Cătălina–Cătălin / Crypto–măselarița",
-      dezvolta: "inversarea rolurilor față de Eminescu"
+      titlu: "Particularitățile unei poezii moderniste / de Ion Barbu",
+      carduri: [
+        {
+          titlu: "Introducere și tema",
+          eticheta: "1930",
+          rezumat: "Barbu: poezia „prelungire a geometriei”, lirism pur, obiectiv. „Joc secund” (1930), etapa baladic-orientală. „Luceafăr întors”: drama cunoașterii pe fundal de poveste de iubire între ființe incompatibile.",
+          reper: "„Joc secund”, 1930",
+          dezvolta: "etapa baladic-orientală; critica îl numește „Luceafăr întors”"
+        },
+        {
+          titlu: "Trăsături moderniste",
+          eticheta: "2 trăsături",
+          rezumat: "Poezia de cunoaștere (Crypto = dionisiac, Enigel = apolinic) și limbajul inovator: Crypto = criptogame + ascuns; Enigel (suedeză) = înger.",
+          reper: "„Crai Crypto, inimă ascunsă”",
+          dezvolta: "explică termenii dionisiac și apolinic"
+        },
+        {
+          titlu: "Titlul și lirismul obiectiv",
+          eticheta: "compoziție",
+          rezumat: "Titlu din numele protagoniștilor, ca „Romeo și Julieta”; personaje antagonice. Lirism obiectiv: idei exprimate indirect, prin personaje simbolice.",
+          reper: "senzorial vs. absolut",
+          dezvolta: "relația de opoziție dintre membrii cuplului"
+        },
+        {
+          titlu: "Structură: ramă și portrete",
+          eticheta: "antiteze",
+          rezumat: "Prolog (strofele 1–4): menestrelul și „nuntașul fruntaș” = povestire în ramă. Crypto: static, la umbră, telurică. Enigel: dinamică, drum nord–sud spre „Soarele-înțelept”; întâlnire în vis; refuz; Crypto, transformat de soare într-o ciupercă otrăvitoare, se însoțește cu măselarița.",
+          reper: "„măsălarița-mireasă”",
+          dezvolta: "portretele prin antiteză și drumul inițiatic"
+        },
+        {
+          titlu: "Comparație și prozodie",
+          eticheta: "final",
+          rezumat: "„Luceafărul”: personaje din lumi diferite; se însoțesc cei de aceeași esență; la Barbu femeia e ființa superioară. Prozodie clasică, 4–8 silabe, rime interioare.",
+          reper: "Cătălina–Cătălin / Crypto–măselarița",
+          dezvolta: "inversarea rolurilor față de Eminescu"
+        }
+      ]
     }
   ]
 };
 
 /* ============================================================
-   5. „MOARA CU NOROC” – IOAN SLAVICI
+   6. „MOARA CU NOROC” – IOAN SLAVICI
    ============================================================ */
 const MOARA_CU_NOROC = {
   id: "moara_cu_noroc",
   titlu: "„Moara cu noroc” – Ioan Slavici",
-  pdf: "Moara cu noroc_eseu.pdf",
-  eseuri: ["Particularitățile nuvelei psihologice / realiste", "Relația dintre două personaje dintr-o nuvelă psihologică"],
+  pdf: "eseuri/Moara cu noroc_eseu.pdf",
   truc: "<b>Slavici · nuvelă</b> Truc: han, bani, stejar. Titlu ironic = destin implacabil.",
-  carduri: [
+  eseuri: [
+
+    // ---------- ESEUL 1 ----------
     {
-      titlu: "Introducere",
-      eticheta: "marii clasici",
-      rezumat: "Epoca marilor clasici; „Nuvelă solidă, cu subiect de roman” (G. Călinescu). „Novele din popor” (1881), 17 capitole; nuvelă psihologică, cu tendințe moralizatoare.",
-      reper: "1881 · 17 capitole",
-      dezvolta: "epoca marilor clasici, tendința moralizatoare"
+      titlu: "Particularitățile nuvelei psihologice / realiste",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "marii clasici",
+          rezumat: "Epoca marilor clasici; „Nuvelă solidă, cu subiect de roman” (G. Călinescu). „Novele din popor” (1881), 17 capitole; nuvelă psihologică, cu tendințe moralizatoare.",
+          reper: "1881 · 17 capitole",
+          dezvolta: "epoca marilor clasici, tendința moralizatoare"
+        },
+        {
+          titlu: "Titlul",
+          eticheta: "3 p.",
+          rezumat: "Fals orizont de așteptare, conotație ironică (final tragic). „Noroc” = soartă: metaforă a destinului implacabil, simbolizat prin forma circulară a morii.",
+          reper: "ironie + destin",
+          dezvolta: "ironia și destinul implacabil"
+        },
+        {
+          titlu: "Trăsături realiste",
+          eticheta: "2 + 2 + 2 p.",
+          rezumat: "Verosimilitatea; structura simetrică: incipitul cu replica bătrânei, finalul cu „Așa le-a fost data!”; detaliul semnificativ (hanul la răscruce, valea = infern, stejarul ars anticipă incendiul, corbii, cele cinci cruci); obiectivitatea relatării.",
+          reper: "„Omul să fie mulțumit cu sărăcia sa…”",
+          dezvolta: "leagă incipitul de final prin replica bătrânei"
+        },
+        {
+          titlu: "Tema: setea de înavuțire",
+          eticheta: "2 scene",
+          rezumat: "1) Gândul la bani: Ghiță „vedea banii grămadă înaintea sa”. 2) Procesul, cu mărturia mincinoasă; apoi remușcări: „Iartă-mă, Ano!”. Apariția lui Lică declanșează criza.",
+          reper: "„l-am știut toată noaptea la cârciumă”",
+          dezvolta: "cele două scene, cu citat și comentariu (2 / 1 p.)"
+        },
+        {
+          titlu: "Analiză psihologică și final",
+          eticheta: "compoziție",
+          rezumat: "Personaj dilematic, conflict interior, sondarea conștiinței, monolog interior. Final moralizator: incendierea hanului purifică locul; Ghiță, Ana și Lică sunt sancționați.",
+          reper: "„ceva mai tare decât voința mea”",
+          dezvolta: "conflictul interior ca element de compoziție"
+        },
+        {
+          titlu: "Concluzie",
+          eticheta: "final",
+          rezumat: "Slavici face o sondare exemplară a psihologiei personajului, cu analiză fină a trăirilor și a conflictelor interioare. Finalul moralizator arată că numai echilibrul și cumpătarea asigură liniștea familiei.",
+          reper: "echilibru și cumpătare",
+          dezvolta: "reia ideea centrală a nuvelei"
+        }
+      ]
     },
+
+    // ---------- ESEUL 2 ----------
     {
-      titlu: "Titlul",
-      eticheta: "3 p.",
-      rezumat: "Fals orizont de așteptare, conotație ironică (final tragic). „Noroc” = soartă: metaforă a destinului implacabil, simbolizat prin forma circulară a morii.",
-      reper: "ironie + destin",
-      dezvolta: "ironia și destinul implacabil"
+      titlu: "Modalități de construcție a personajului dintr-o nuvelă psihologică / realistă (Ghiță)",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "marii clasici",
+          rezumat: "Epoca marilor clasici; „Nuvelă solidă, cu subiect de roman” (G. Călinescu). „Novele din popor” (1881), 17 capitole; nuvelă psihologică, cu tendințe moralizatoare.",
+          reper: "1881 · 17 capitole",
+          dezvolta: "epoca marilor clasici, tendința moralizatoare"
+        },
+        {
+          titlu: "Tema: setea de înavuțire",
+          eticheta: "2 scene",
+          rezumat: "1) Gândul la bani: Ghiță „vedea banii grămadă înaintea sa”. 2) Procesul, cu mărturia mincinoasă; apoi remușcări: „Iartă-mă, Ano!”. Apariția lui Lică declanșează criza.",
+          reper: "„l-am știut toată noaptea la cârciumă”",
+          dezvolta: "cele două scene, cu citat și comentariu (2 / 1 p.)"
+        },
+        {
+          titlu: "Titlul",
+          eticheta: "3 p.",
+          rezumat: "Fals orizont de așteptare, conotație ironică (final tragic). „Noroc” = soartă: metaforă a destinului implacabil, simbolizat prin forma circulară a morii.",
+          reper: "ironie + destin",
+          dezvolta: "ironia și destinul implacabil"
+        },
+        {
+          titlu: "Repere temporale și spațiale",
+          eticheta: "compoziție · 3 / 2 / 1 p.",
+          rezumat: "Timp cu valoare religioasă: acțiunea durează un an, între Sf. Gheorghe și Paști. Spațiu simbolic: hanul la răscruce = caracterul dilematic al eroului; valea = coborârea în infern, degradarea morală.",
+          reper: "răscruce de drumuri · valea = infern",
+          dezvolta: "explică simbolul fiecărui reper"
+        },
+        {
+          titlu: "Incipitul",
+          eticheta: "element de structură",
+          rezumat: "Nuvela are 17 capitole. Incipit ex abrupto: replica bătrânei care îl avertizează pe Ghiță. Conflict între generații = două concepții despre fericire: liniștea colibei (bătrâna) vs. averea (Ghiță).",
+          reper: "„Omul să fie mulțumit cu sărăcia sa…”",
+          dezvolta: "leagă incipitul de final"
+        },
+        {
+          titlu: "Statutul personajului",
+          eticheta: "6 / 3 / 1 p.",
+          rezumat: "Ghiță: cel mai complex personaj al lui Slavici, principal, bine individualizat. Social: cizmar sărac, soț și tată iubitor, apoi cârciumar. Psihologic: dominat de patima pentru bani. Moral: se degradează treptat. Imboldul inițial e pozitiv: vrea să deschidă un atelier și să-și asigure familia.",
+          reper: "personaj dilematic, în degradare morală",
+          dezvolta: "statutul social, psihologic, moral"
+        },
+        {
+          titlu: "Trăsătura: patima pentru bani",
+          eticheta: "2 p. + 2 scene",
+          rezumat: "Caracterizare directă: bătrâna („Ghiță e om harnic și sârguitor”; „îi râde inima când își vede sporul”). Caracterizare indirectă: își ia pistoale, câini, slugă; devine irascibil. Scena 1: gândul la bani. Scena 2: procesul, mărturia mincinoasă, apoi remușcările.",
+          reper: "„vedea banii grămadă înaintea sa” · „Iartă-mă, Ano!”",
+          dezvolta: "două scene cu citat și comentariu (2 / 1 p.)"
+        },
+        {
+          titlu: "Personaj tragic",
+          eticheta: "compoziție",
+          rezumat: "Alege între bani și liniștea familiei și, orice ar alege, nu se poate împlini. Ca eroii tragediei antice, se opune destinului și e sancționat. Își motivează slăbiciunea printr-o forță superioară; își folosește soția pentru răzbunare; moartea e ieșirea din frământări.",
+          reper: "„ceva mai tare decât voința mea”",
+          dezvolta: "caracterul tragic al personajului"
+        },
+        {
+          titlu: "Finalul",
+          eticheta: "element de structură",
+          rezumat: "Finalul ilustrează tendința moralizatoare. Incendierea hanului = purificarea locului. Ghiță, Ana și Lică sunt sancționați prin moarte violentă. Bătrâna: „Așa le-a fost data!”, concepție fatalistă și simetrie cu incipitul.",
+          reper: "„Așa le-a fost data!”",
+          dezvolta: "simetria incipit–final"
+        },
+        {
+          titlu: "Concluzie",
+          eticheta: "final",
+          rezumat: "Slavici face o sondare exemplară a psihologiei personajului, cu analiză fină a trăirilor și a conflictelor interioare. Finalul moralizator arată că numai echilibrul și cumpătarea asigură liniștea familiei.",
+          reper: "echilibru și cumpătare",
+          dezvolta: "reia ideea centrală a nuvelei"
+        }
+      ]
     },
+
+    // ---------- ESEUL 3 ----------
     {
-      titlu: "Trăsături realiste",
-      eticheta: "2 + 2 + 2 p.",
-      rezumat: "Verosimilitatea; structura simetrică: incipitul cu replica bătrânei, finalul cu „Așa le-a fost data!”; detaliul semnificativ (hanul la răscruce, valea = infern, stejarul ars anticipă incendiul, corbii, cele cinci cruci); obiectivitatea relatării.",
-      reper: "„Omul să fie mulțumit cu sărăcia sa…”",
-      dezvolta: "leagă incipitul de final prin replica bătrânei"
-    },
-    {
-      titlu: "Tema: setea de înavuțire",
-      eticheta: "2 scene",
-      rezumat: "1) Gândul la bani: Ghiță „vedea banii grămadă înaintea sa”. 2) Procesul, cu mărturia mincinoasă; apoi remușcări: „Iartă-mă, Ano!”. Apariția lui Lică declanșează criza.",
-      reper: "„l-am știut toată noaptea la cârciumă”",
-      dezvolta: "cele două scene, cu citat și comentariu (2 / 1 p.)"
-    },
-    {
-      titlu: "Analiză psihologică și final",
-      eticheta: "compoziție",
-      rezumat: "Personaj dilematic, conflict interior, sondarea conștiinței, monolog interior. Final moralizator: incendierea hanului purifică locul; Ghiță, Ana și Lică sunt sancționați.",
-      reper: "„ceva mai tare decât voința mea”",
-      dezvolta: "conflictul interior ca element de compoziție"
-    },
-    {
-      titlu: "Relația Ghiță–Ana",
-      eticheta: "2 scene",
-      rezumat: "Echilibru la început; Lică declanșează criza, Ghiță se înstrăinează. Scene: dialogul din cap. IX (suspiciunile Anei) și remușcările lui Ghiță. Ana: victima lui și a lui Lică; Ghiță o ucide, orbit de gelozie. Concluzie: pledoarie pentru cumpătare și echilibru în familie.",
-      reper: "„prea tânără, prea așezată… prea blândă”",
-      dezvolta: "relația înainte și după apariția lui Lică; două scene"
+      titlu: "Relația dintre două personaje dintr-o nuvelă psihologică (Ghiță și Ana)",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "marii clasici",
+          rezumat: "Epoca marilor clasici; „Nuvelă solidă, cu subiect de roman” (G. Călinescu). „Novele din popor” (1881), 17 capitole; nuvelă psihologică, cu tendințe moralizatoare.",
+          reper: "1881 · 17 capitole",
+          dezvolta: "epoca marilor clasici, tendința moralizatoare"
+        },
+        {
+          titlu: "Tema: setea de înavuțire",
+          eticheta: "2 scene",
+          rezumat: "1) Gândul la bani: Ghiță „vedea banii grămadă înaintea sa”. 2) Procesul, cu mărturia mincinoasă; apoi remușcări: „Iartă-mă, Ano!”. Apariția lui Lică declanșează criza.",
+          reper: "„l-am știut toată noaptea la cârciumă”",
+          dezvolta: "cele două scene, cu citat și comentariu (2 / 1 p.)"
+        },
+        {
+          titlu: "Titlul",
+          eticheta: "3 p.",
+          rezumat: "Fals orizont de așteptare, conotație ironică (final tragic). „Noroc” = soartă: metaforă a destinului implacabil, simbolizat prin forma circulară a morii.",
+          reper: "ironie + destin",
+          dezvolta: "ironia și destinul implacabil"
+        },
+        {
+          titlu: "Repere temporale și spațiale",
+          eticheta: "compoziție · 3 / 2 / 1 p.",
+          rezumat: "Timp cu valoare religioasă: acțiunea durează un an, între Sf. Gheorghe și Paști. Spațiu simbolic: hanul la răscruce = caracterul dilematic al eroului; valea = coborârea în infern, degradarea morală.",
+          reper: "răscruce de drumuri · valea = infern",
+          dezvolta: "explică simbolul fiecărui reper"
+        },
+        {
+          titlu: "Statutul fiecărui personaj",
+          eticheta: "2 × 3 / 2 / 1 p.",
+          rezumat: "<b>Ghiță</b>: personaj principal și dilematic, cizmar sărac, dominat de patima pentru bani. <b>Ana</b>: personaj secundar, soția cârciumarului, crescută în tradiția devotamentului față de familie; bătrâna o socotește „prea tânără, prea așezată și oarecum prea blândă la fire”.",
+          reper: "Ghiță vs. Ana",
+          dezvolta: "statutul social, psihologic și moral al fiecăruia"
+        },
+        {
+          titlu: "Relația Ghiță–Ana",
+          eticheta: "2 scene",
+          rezumat: "Echilibru la început; Lică declanșează criza, Ghiță se înstrăinează. Scene: dialogul din cap. IX (suspiciunile Anei) și remușcările lui Ghiță. Ana: victima lui și a lui Lică; Ghiță o ucide, orbit de gelozie. Concluzie: pledoarie pentru cumpătare și echilibru în familie.",
+          reper: "„prea tânără, prea așezată… prea blândă”",
+          dezvolta: "relația înainte și după apariția lui Lică; două scene"
+        },
+        {
+          titlu: "Concluzie",
+          eticheta: "final",
+          rezumat: "Slavici face o sondare exemplară a psihologiei personajului, cu analiză fină a trăirilor și a conflictelor interioare. Finalul moralizator arată că numai echilibrul și cumpătarea asigură liniștea familiei.",
+          reper: "echilibru și cumpătare",
+          dezvolta: "reia ideea centrală a nuvelei"
+        }
+      ]
     }
   ]
 };
 
 /* ============================================================
-   6. „ION” – LIVIU REBREANU
+   7. „ION” – LIVIU REBREANU
    ============================================================ */
 const ION = {
   id: "ion",
   titlu: "„Ion” – Liviu Rebreanu",
-  pdf: "Ion_eseu.pdf",
-  eseuri: ["Particularitățile unui roman interbelic / realist / obiectiv", "Relația dintre două personaje (Ion și Ana)"],
+  pdf: "eseuri/Ion_eseu.pdf",
   truc: "<b>Rebreanu · roman</b> Truc: verosimil, obiectiv, drum. Titlu = exponent al țărănimii.",
-  carduri: [
+  eseuri: [
+
+    // ---------- ESEUL 1 ----------
     {
-      titlu: "Introducere",
-      eticheta: "1920",
-      rezumat: "Primul mare romancier modern; „Ion” (1920), Premiul Academiei, frescă socială monumentală. Roman realist obiectiv, social, rural.",
-      reper: "1920 · Premiul Academiei",
-      dezvolta: "frescă socială, Premiul Academiei"
+      titlu: "Particularitățile unui roman interbelic / realist / obiectiv",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "1920",
+          rezumat: "Primul mare romancier modern; „Ion” (1920), Premiul Academiei, frescă socială monumentală. Roman realist obiectiv, social, rural.",
+          reper: "1920 · Premiul Academiei",
+          dezvolta: "frescă socială, Premiul Academiei"
+        },
+        {
+          titlu: "Trăsături realiste",
+          eticheta: "2 + 2 + 2 p.",
+          rezumat: "Verosimilitatea: realitatea doar pretext pentru o lume nouă; transfigurare, nu copiere (Manolescu: „substitut al realității”). Obiectivitatea: narator omniscient, detașat, ca „regizor universal”.",
+          reper: "„îi venea să cadă în genunchi și să-l îmbrățișeze”",
+          dezvolta: "verosimilitate și obiectivitate, cu exemple"
+        },
+        {
+          titlu: "Titlul și tema",
+          eticheta: "3 p. + 2 p.",
+          rezumat: "Titlu: numele protagonistului, exponent al țărănimii; volumele „Glasul pământului” și „Glasul iubirii”. Tema: problematica pământului în Transilvania; scene: munca la câmp (cap. II) și sărutarea pământului (cap. IX).",
+          reper: "„Glasul pământului pătrundea năvalnic în sufletul flăcăului”",
+          dezvolta: "cele două scene: câmpul și sărutarea"
+        },
+        {
+          titlu: "Structura simetrică",
+          eticheta: "incipit + final",
+          rezumat: "Incipit: drumul sinuos spre Pripas = destin zbuciumat; Cișmeaua Mortului anticipează sfârșitul; crucea degradată. Final: aceeași cruce, acum „poleită de o rază întârziată”, văzută de familia Herdelea.",
+          reper: "„Hristos își tremură jalnic trupul”",
+          dezvolta: "drumul și crucea la început și la final"
+        },
+        {
+          titlu: "Conflicte",
+          eticheta: "compoziție",
+          rezumat: "Erotico-matrimonial: Ion–George. Economico-social: Ion–Vasile Baciu („sărăntoc”). Între generații: Ion–Glanetașu, Ana–Baciu, Titu–Herdelea. Politic: românii vs. autoritățile austro-ungare.",
+          reper: "„sărăntoc”",
+          dezvolta: "cele patru conflicte (cel puțin două)"
+        },
+        {
+          titlu: "Concluzie",
+          eticheta: "final",
+          rezumat: "„Ion” rămâne operă de referință a prozei interbelice. Ambiția realistă a scriitorului: o lume care rămâne în sufletul cititorului ca amintire vie, confundată cu viața. Rebreanu simțea mai intens lumea ficțiunii decât realitatea.",
+          reper: "scrisoarea către fiica sa",
+          dezvolta: "reia ambiția realistă"
+        }
+      ]
     },
+
+    // ---------- ESEUL 2 ----------
     {
-      titlu: "Trăsături realiste",
-      eticheta: "2 + 2 + 2 p.",
-      rezumat: "Verosimilitatea: realitatea doar pretext pentru o lume nouă; transfigurare, nu copiere (Manolescu: „substitut al realității”). Obiectivitatea: narator omniscient, detașat, ca „regizor universal”.",
-      reper: "„îi venea să cadă în genunchi și să-l îmbrățișeze”",
-      dezvolta: "verosimilitate și obiectivitate, cu exemple"
+      titlu: "Modalități de construcție a personajului (Ion) într-un roman interbelic / realist / obiectiv",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "1920",
+          rezumat: "Primul mare romancier modern; „Ion” (1920), Premiul Academiei, frescă socială monumentală. Roman realist obiectiv, social, rural.",
+          reper: "1920 · Premiul Academiei",
+          dezvolta: "frescă socială, Premiul Academiei"
+        },
+        {
+          titlu: "Trăsături realiste",
+          eticheta: "2 + 2 + 2 p.",
+          rezumat: "Verosimilitatea: realitatea doar pretext pentru o lume nouă; transfigurare, nu copiere (Manolescu: „substitut al realității”). Obiectivitatea: narator omniscient, detașat, ca „regizor universal”.",
+          reper: "„îi venea să cadă în genunchi și să-l îmbrățișeze”",
+          dezvolta: "verosimilitate și obiectivitate, cu exemple"
+        },
+        {
+          titlu: "Titlul și tema",
+          eticheta: "3 p. + 2 p.",
+          rezumat: "Titlu: numele protagonistului, exponent al țărănimii; volumele „Glasul pământului” și „Glasul iubirii”. Tema: problematica pământului în Transilvania; scene: munca la câmp (cap. II) și sărutarea pământului (cap. IX).",
+          reper: "„Glasul pământului pătrundea năvalnic în sufletul flăcăului”",
+          dezvolta: "cele două scene: câmpul și sărutarea"
+        },
+        {
+          titlu: "Incipitul",
+          eticheta: "element de compoziție",
+          rezumat: "Descrierea drumului care intră în satul Pripas: drum sinuos = destinul zbuciumat al eroului. Cișmeaua Mortului anticipează sfârșitul tragic (detaliu semnificativ). Crucea degradată creează o atmosferă sumbră și sugerează absența sentimentului religios.",
+          reper: "„Hristos își tremură jalnic trupul de tinichea ruginită”",
+          dezvolta: "metafora drumului și detaliul semnificativ"
+        },
+        {
+          titlu: "Statutul personajului",
+          eticheta: "6 / 3 / 1 p.",
+          rezumat: "Ion: personaj principal și eponim, realist. Social: exponent al țărănimii în lupta pentru pământ. Psihologic: patima pentru pământ, care îi determină faptele și conflictele. Moral: personaj negativ, care afectează viața Anei și a Floricăi.",
+          reper: "exponent al țărănimii",
+          dezvolta: "statutul social, psihologic, moral"
+        },
+        {
+          titlu: "Trăsătura principală: patima pentru pământ",
+          eticheta: "2 p. + 2 scene",
+          rezumat: "Caracterizare directă: la început, un portret moral favorabil: „iute și harnic”, iubește pământul, care îi e „mai drag ca o mamă”. Lipsa pământului i se pare o nedreptate. Scena 1: munca la câmp (cap. II). Scena 2: sărutarea pământului (cap. IX), prin caracterizare indirectă.",
+          reper: "„Glasul pământului pătrundea năvalnic în sufletul flăcăului” · „își lipi buzele cu voluptate de pământul ud”",
+          dezvolta: "două scene cu citat și comentariu (2 / 1 p.)"
+        },
+        {
+          titlu: "Conflicte (2)",
+          eticheta: "element de compoziție · 3 / 2 / 1 p.",
+          rezumat: "Dorința de pământ îl face pe Ion să sacrifice dragostea pentru Florica și să o aleagă pe Ana. Conflict erotico-matrimonial: Ion–George, care o curtează pe Ana. Conflict economico-social: Ion, „sărăntocul”, și țăranul bogat Vasile Baciu, care nu vrea să-și piardă forța economică și prestigiul. Ion o seduce pe Ana și forțează căsătoria.",
+          reper: "„sărăntoc”",
+          dezvolta: "cele două conflicte, cu cauzele lor"
+        },
+        {
+          titlu: "Alte trăsături; sfârșitul tragic",
+          eticheta: "final",
+          rezumat: "Prin caracterizare indirectă: caracter impulsiv și violent, dorință de răzbunare, viclenie, orgoliu. După ce pierde averea, i se aude glasul iubirii: se apropie de Florica, măritată cu George, care îl ucide cu sapa, deci cu unealta pământului.",
+          reper: "ucis cu sapa",
+          dezvolta: "simbolul sapei"
+        },
+        {
+          titlu: "Concluzie",
+          eticheta: "final",
+          rezumat: "Ion e expresia instinctului de stăpânire a pământului (E. Lovinescu). Personaj monumental, om teluric, strivit de pământul pe care l-a venerat ca pe o zeitate.",
+          reper: "omul teluric",
+          dezvolta: "reia ideea personajului teluric"
+        }
+      ]
     },
+
+    // ---------- ESEUL 3 ----------
     {
-      titlu: "Titlul și tema",
-      eticheta: "3 p. + 2 p.",
-      rezumat: "Titlu: numele protagonistului, exponent al țărănimii; volumele „Glasul pământului” și „Glasul iubirii”. Tema: problematica pământului în Transilvania; scene: munca la câmp (cap. II) și sărutarea pământului (cap. IX).",
-      reper: "„Glasul pământului pătrundea năvalnic în sufletul flăcăului”",
-      dezvolta: "cele două scene: câmpul și sărutarea"
-    },
-    {
-      titlu: "Structura simetrică",
-      eticheta: "incipit + final",
-      rezumat: "Incipit: drumul sinuos spre Pripas = destin zbuciumat; Cișmeaua Mortului anticipează sfârșitul; crucea degradată. Final: aceeași cruce, acum „poleită de o rază întârziată”, văzută de familia Herdelea.",
-      reper: "„Hristos își tremură jalnic trupul”",
-      dezvolta: "drumul și crucea la început și la final"
-    },
-    {
-      titlu: "Conflicte",
-      eticheta: "compoziție",
-      rezumat: "Erotico-matrimonial: Ion–George. Economico-social: Ion–Vasile Baciu („sărăntoc”). Între generații: Ion–Glanetașu, Ana–Baciu, Titu–Herdelea. Politic: românii vs. autoritățile austro-ungare.",
-      reper: "„sărăntoc”",
-      dezvolta: "cele patru conflicte (cel puțin două)"
-    },
-    {
-      titlu: "Relația Ion–Ana",
-      eticheta: "2 scene",
-      rezumat: "Ion o alege pe Ana pentru zestre, în loc de Florica. Scena de la câmp: ezitarea cedează în fața pământului. Scena nunții: Ion dansează cu Florica; Ana: „Norocul meu…”. Ana, victima mentalității, se sinucide. Ion e ucis de George, cu sapa.",
-      reper: "„Parcă n-aș mai fi în stare să mă scutur de calicie…”",
-      dezvolta: "cele două scene și sfârșitul tragic al Anei"
+      titlu: "Relația dintre două personaje (Ion și Ana) într-un roman interbelic / realist / obiectiv",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "1920",
+          rezumat: "Primul mare romancier modern; „Ion” (1920), Premiul Academiei, frescă socială monumentală. Roman realist obiectiv, social, rural.",
+          reper: "1920 · Premiul Academiei",
+          dezvolta: "frescă socială, Premiul Academiei"
+        },
+        {
+          titlu: "Titlul și tema",
+          eticheta: "3 p. + 2 p.",
+          rezumat: "Titlu: numele protagonistului, exponent al țărănimii; volumele „Glasul pământului” și „Glasul iubirii”. Tema: problematica pământului în Transilvania; scene: munca la câmp (cap. II) și sărutarea pământului (cap. IX).",
+          reper: "„Glasul pământului pătrundea năvalnic în sufletul flăcăului”",
+          dezvolta: "cele două scene: câmpul și sărutarea"
+        },
+        {
+          titlu: "Incipitul",
+          eticheta: "element de compoziție",
+          rezumat: "Descrierea drumului care intră în satul Pripas: drum sinuos = destinul zbuciumat al eroului. Cișmeaua Mortului anticipează sfârșitul tragic (detaliu semnificativ). Crucea degradată creează o atmosferă sumbră și sugerează absența sentimentului religios.",
+          reper: "„Hristos își tremură jalnic trupul de tinichea ruginită”",
+          dezvolta: "metafora drumului și detaliul semnificativ"
+        },
+        {
+          titlu: "Statutul fiecărui personaj",
+          eticheta: "2 × 3 / 2 / 1 p.",
+          rezumat: "<b>Ion</b>: principal și eponim, realist, exponent al țărănimii, patima pentru pământ, negativ. <b>Ana</b>: personaj secundar, naivă, lipsită de iubirea părintească, fiica înstăritului Vasile Baciu; în societatea țărănească femeia e brațe de lucru și zestre. Antiteze: brutalitate–blândețe, egoism–devotament, interes–iubire, caracter tare–slab.",
+          reper: "Ion vs. Ana",
+          dezvolta: "statutul fiecărui personaj, cu antitezele"
+        },
+        {
+          titlu: "Conflicte (2)",
+          eticheta: "element de compoziție · 3 / 2 / 1 p.",
+          rezumat: "Dorința de pământ îl face pe Ion să sacrifice dragostea pentru Florica și să o aleagă pe Ana. Conflict erotico-matrimonial: Ion–George, care o curtează pe Ana. Conflict economico-social: Ion, „sărăntocul”, și țăranul bogat Vasile Baciu, care nu vrea să-și piardă forța economică și prestigiul. Ion o seduce pe Ana și forțează căsătoria.",
+          reper: "„sărăntoc”",
+          dezvolta: "cele două conflicte, cu cauzele lor"
+        },
+        {
+          titlu: "Relația Ion–Ana",
+          eticheta: "2 scene",
+          rezumat: "Ion o alege pe Ana pentru zestre, în loc de Florica. Scena de la câmp: ezitarea cedează în fața pământului. Scena nunții: Ion dansează cu Florica; Ana: „Norocul meu…”. Ana, victima mentalității, se sinucide. Ion e ucis de George, cu sapa.",
+          reper: "„Parcă n-aș mai fi în stare să mă scutur de calicie…”",
+          dezvolta: "cele două scene și sfârșitul tragic al Anei"
+        },
+        {
+          titlu: "Concluzie",
+          eticheta: "final",
+          rezumat: "„Ion” e și un roman al iubirii tragice, al cuplului care nu se împlinește într-o lume cu mentalitate arhaică, în care femeia nu valorează prin ea însăși. Relația nu poate fi înțeleasă fără mentalitatea lumii țărănești de la începutul secolului.",
+          reper: "iubire tragică, mentalitate arhaică",
+          dezvolta: "reia ideea relației"
+        }
+      ]
     }
   ]
 };
 
 /* ============================================================
-   7. „ALEXANDRU LĂPUȘNEANUL” – COSTACHE NEGRUZZI
+   8. „ALEXANDRU LĂPUȘNEANUL” – COSTACHE NEGRUZZI
    ============================================================ */
 const LAPUSNEANUL = {
   id: "lapusneanul",
   titlu: "„Alexandru Lăpușneanul” – Costache Negruzzi",
-  pdf: "Alexandru Lăpușneanul_eseu.pdf",
-  eseuri: ["Particularitățile unei nuvele istorice / romantice / pașoptiste", "Relația dintre două personaje (Alexandru Lăpușneanul și doamna Ruxanda)"],
+  pdf: "eseuri/Alexandru Lăpușneanul_eseu.pdf",
   truc: "<b>Negruzzi · nuvelă istorică</b> Truc: 4 capitole, 4 mottouri. Demonic–angelic.",
-  carduri: [
+  eseuri: [
+
+    // ---------- ESEUL 1 ----------
     {
-      titlu: "Introducere",
-      eticheta: "1840",
-      rezumat: "Prima nuvelă istorică, publicată în 1840 în „Dacia literară”, la recomandarea lui Kogălniceanu („Introducție”). Sursă: cronica lui Ureche.",
-      reper: "„Dacia literară”, 1840",
-      dezvolta: "„Dacia literară”, Kogălniceanu"
+      titlu: "Particularitățile unei nuvele istorice / romantice / pașoptiste",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "1840",
+          rezumat: "Prima nuvelă istorică, publicată în 1840 în „Dacia literară”, la recomandarea lui Kogălniceanu („Introducție”). Sursă: cronica lui Ureche.",
+          reper: "„Dacia literară”, 1840",
+          dezvolta: "„Dacia literară”, Kogălniceanu"
+        },
+        {
+          titlu: "Titlul și tema",
+          eticheta: "2 p.",
+          rezumat: "Titlu: numele personajului principal; anticipează tema istorică: a doua domnie a lui Lăpușneanul, lupta pentru putere și consecințele tiraniei.",
+          reper: "tema istorică",
+          dezvolta: "tema istorică prin numele domnitorului"
+        },
+        {
+          titlu: "Trăsături romantice",
+          eticheta: "2 + 2 + 2 p.",
+          rezumat: "Tema istorică; personajul excepțional (cruzime extremă); antiteza demonic–angelic (Lăpușneanul–Ruxanda); motivul „fortuna labilis”: tiranul e otrăvit de soție.",
+          reper: "47 de boieri decapitați",
+          dezvolta: "definește fiecare trăsătură romantică"
+        },
+        {
+          titlu: "Scene ale temei",
+          eticheta: "2 scene",
+          rezumat: "1) Intrarea în Moldova (cap. I): îl întâmpină patru boieri, dar el e neclintit. 2) Tăierea capetelor (cap. III): ospăț-pretext, capetele sunt așezate în piramidă; „Și cu adevărat era groază a privi această scenă sângeroasă”.",
+          reper: "„Dacă voi nu mă vreți, eu vă vreu”",
+          dezvolta: "cele două scene (2 / 1 p.)"
+        },
+        {
+          titlu: "Structura: 4 mottouri",
+          eticheta: "compoziție",
+          rezumat: "I: „Dacă voi nu mă vreți, eu vă vreu…” (ambiție). II: „Ai să dai samă, doamnă!…” (avertisment). III: „Capul lui Moțoc vrem…” (răzbunarea mulțimii). IV: „De mă voi scula, pre mulți am să popesc și eu…” (furie, otrăvire). Capitolele apropie nuvela de textul dramatic.",
+          reper: "structură simetrică",
+          dezvolta: "semnificația fiecărui motto"
+        },
+        {
+          titlu: "Concluzie",
+          eticheta: "final",
+          rezumat: "Nuvela marchează începutul prozei istorice în literatura română. Structura riguroasă și simetrică, trăsăturile romantice, conflictul puternic și personajul bine individualizat o fac operă de referință.",
+          reper: "începutul prozei istorice",
+          dezvolta: "reia cele patru elemente din concluzie"
+        }
+      ]
     },
+
+    // ---------- ESEUL 2 ----------
     {
-      titlu: "Titlul și tema",
-      eticheta: "2 p.",
-      rezumat: "Titlu: numele personajului principal; anticipează tema istorică: a doua domnie a lui Lăpușneanul, lupta pentru putere și consecințele tiraniei.",
-      reper: "tema istorică",
-      dezvolta: "tema istorică prin numele domnitorului"
+      titlu: "Modalități de construcție a personajului într-o nuvelă istorică / romantică (Lăpușneanul)",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "1840",
+          rezumat: "Prima nuvelă istorică, publicată în 1840 în „Dacia literară”, la recomandarea lui Kogălniceanu („Introducție”). Sursă: cronica lui Ureche.",
+          reper: "„Dacia literară”, 1840",
+          dezvolta: "„Dacia literară”, Kogălniceanu"
+        },
+        {
+          titlu: "Titlul și tema",
+          eticheta: "2 p.",
+          rezumat: "Titlu: numele personajului principal; anticipează tema istorică: a doua domnie a lui Lăpușneanul, lupta pentru putere și consecințele tiraniei.",
+          reper: "tema istorică",
+          dezvolta: "tema istorică prin numele domnitorului"
+        },
+        {
+          titlu: "Trăsături romantice",
+          eticheta: "2 + 2 + 2 p.",
+          rezumat: "Tema istorică; personajul excepțional (cruzime extremă); antiteza demonic–angelic (Lăpușneanul–Ruxanda); motivul „fortuna labilis”: tiranul e otrăvit de soție.",
+          reper: "47 de boieri decapitați",
+          dezvolta: "definește fiecare trăsătură romantică"
+        },
+        {
+          titlu: "Structura: 4 mottouri",
+          eticheta: "compoziție",
+          rezumat: "I: „Dacă voi nu mă vreți, eu vă vreu…” (ambiție). II: „Ai să dai samă, doamnă!…” (avertisment). III: „Capul lui Moțoc vrem…” (răzbunarea mulțimii). IV: „De mă voi scula, pre mulți am să popesc și eu…” (furie, otrăvire). Capitolele apropie nuvela de textul dramatic.",
+          reper: "structură simetrică",
+          dezvolta: "semnificația fiecărui motto"
+        },
+        {
+          titlu: "Statutul personajului",
+          eticheta: "6 / 3 / 1 p.",
+          rezumat: "Principal și eponim. Social: tipul domnitorului tiran, absolutist. Romantic: personaj excepțional, în situații ieșite din comun (uciderea celor 47 de boieri). Psihologic: cruzime patologică. Moral: personaj negativ, în antiteză cu soția sa.",
+          reper: "domnitorul tiran",
+          dezvolta: "statutul social, psihologic, moral"
+        },
+        {
+          titlu: "Modalități de caracterizare",
+          eticheta: "compoziție · 3 / 2 / 1 p.",
+          rezumat: "Directă: Spancioc („sângele cel pângărit al unui tiran ca tine”). Predominant indirectă, prin fapte și replici: cruzime, ambiție, inteligență diabolică, disimulare. Ambiția: hotărârea de a prelua tronul și amenințarea monahilor.",
+          reper: "„Dacă voi nu mă vreți, eu vă vreu” · „De mă voi scula, pre mulți am să popesc și eu!”",
+          dezvolta: "directă vs. indirectă, cu trăsături"
+        },
+        {
+          titlu: "Trăsătura: cruzimea",
+          eticheta: "2 p. + 2 scene",
+          rezumat: "Cruzime la limita patologicului. Scena 1 (cap. III): tăierea celor 47 de boieri, cu disimulare (Liturghia, cererea de iertare, ospățul), capetele în piramidă. Scena 2: Moțoc, cerut de mulțime, e dat pe mâna ei și linșat.",
+          reper: "„Capul lui Moțoc vrem!”",
+          dezvolta: "două scene cu citat și comentariu"
+        },
+        {
+          titlu: "Finalul: fortuna labilis",
+          eticheta: "compoziție",
+          rezumat: "Cruzimea e sancționată: propriul sfârșit stă sub semnul cruzimii și al răzbunării. Ruxanda, temându-se pentru fiul lor și pentru ea, îl otrăvește; moare în chinuri.",
+          reper: "„Învață a muri, tu, care știai numai a omorî.”",
+          dezvolta: "motivul romantic al soartei schimbătoare"
+        },
+        {
+          titlu: "Încheiere",
+          eticheta: "final",
+          rezumat: "Lăpușneanul rămâne un personaj de referință: bine individualizat, excepțional, cu acțiuni spectaculoase și replici memorabile.",
+          reper: "replici memorabile",
+          dezvolta: "reia trăsăturile personajului"
+        }
+      ]
     },
+
+    // ---------- ESEUL 3 ----------
     {
-      titlu: "Trăsături romantice",
-      eticheta: "2 + 2 + 2 p.",
-      rezumat: "Tema istorică; personajul excepțional (cruzime extremă); antiteza demonic–angelic (Lăpușneanul–Ruxanda); motivul „fortuna labilis”: tiranul e otrăvit de soție.",
-      reper: "47 de boieri decapitați",
-      dezvolta: "definește fiecare trăsătură romantică"
-    },
-    {
-      titlu: "Scene ale temei",
-      eticheta: "2 scene",
-      rezumat: "1) Intrarea în Moldova (cap. I): îl întâmpină patru boieri, dar el e neclintit. 2) Tăierea capetelor (cap. III): ospăț-pretext, capetele sunt așezate în piramidă; „Și cu adevărat era groază a privi această scenă sângeroasă”.",
-      reper: "„Dacă voi nu mă vreți, eu vă vreu”",
-      dezvolta: "cele două scene (2 / 1 p.)"
-    },
-    {
-      titlu: "Structura: 4 mottouri",
-      eticheta: "compoziție",
-      rezumat: "I: „Dacă voi nu mă vreți, eu vă vreu…” (ambiție). II: „Ai să dai samă, doamnă!…” (avertisment). III: „Capul lui Moțoc vrem…” (răzbunarea mulțimii). IV: „De mă voi scula, pre mulți am să popesc și eu…” (furie, otrăvire). Capitolele apropie nuvela de textul dramatic.",
-      reper: "structură simetrică",
-      dezvolta: "semnificația fiecărui motto"
-    },
-    {
-      titlu: "Relația Lăpușneanul–Ruxanda",
-      eticheta: "2 scene",
-      rezumat: "Antiteza demonic–angelic. Scena 1 (cap. II): ea îi cere să înceteze omorurile; el: „Muiere nesocotită!”, duce mâna la jungher, promite un „leac de frică”. Scena 2: ea leșină la vederea capetelor; el: „Femeia tot femeie”. Final: la Hotin, Ruxanda îl otrăvește.",
-      reper: "„leac de frică”",
-      dezvolta: "antiteza demonic–angelic, două scene și finalul"
+      titlu: "Relația dintre două personaje (Alexandru Lăpușneanul și doamna Ruxanda) ale unei nuvele romantice / istorice",
+      carduri: [
+        {
+          titlu: "Introducere",
+          eticheta: "1840",
+          rezumat: "Prima nuvelă istorică, publicată în 1840 în „Dacia literară”, la recomandarea lui Kogălniceanu („Introducție”). Sursă: cronica lui Ureche.",
+          reper: "„Dacia literară”, 1840",
+          dezvolta: "„Dacia literară”, Kogălniceanu"
+        },
+        {
+          titlu: "Titlul și tema",
+          eticheta: "2 p.",
+          rezumat: "Titlu: numele personajului principal; anticipează tema istorică: a doua domnie a lui Lăpușneanul, lupta pentru putere și consecințele tiraniei.",
+          reper: "tema istorică",
+          dezvolta: "tema istorică prin numele domnitorului"
+        },
+        {
+          titlu: "Trăsături romantice",
+          eticheta: "2 + 2 + 2 p.",
+          rezumat: "Tema istorică; personajul excepțional (cruzime extremă); antiteza demonic–angelic (Lăpușneanul–Ruxanda); motivul „fortuna labilis”: tiranul e otrăvit de soție.",
+          reper: "47 de boieri decapitați",
+          dezvolta: "definește fiecare trăsătură romantică"
+        },
+        {
+          titlu: "Structura: 4 mottouri",
+          eticheta: "compoziție",
+          rezumat: "I: „Dacă voi nu mă vreți, eu vă vreu…” (ambiție). II: „Ai să dai samă, doamnă!…” (avertisment). III: „Capul lui Moțoc vrem…” (răzbunarea mulțimii). IV: „De mă voi scula, pre mulți am să popesc și eu…” (furie, otrăvire). Capitolele apropie nuvela de textul dramatic.",
+          reper: "structură simetrică",
+          dezvolta: "semnificația fiecărui motto"
+        },
+        {
+          titlu: "Statutul fiecărui personaj",
+          eticheta: "2 × 3 / 2 / 1 p.",
+          rezumat: "<b>Lăpușneanul</b>: principal și eponim, domnitor tiran, romantic-excepțional, cruzime, negativ. <b>Ruxanda</b>: fiica lui Petru Rareș, soția lui; căsătoria l-a ajutat să-și legitimeze pretențiile la tron („să atragă inimile norodului”); blândețe și sensibilitate, personaj pozitiv.",
+          reper: "demonic vs. angelic",
+          dezvolta: "statutul fiecăruia, cu antiteza"
+        },
+        {
+          titlu: "Relația Lăpușneanul–Ruxanda",
+          eticheta: "2 scene",
+          rezumat: "Antiteza demonic–angelic. Scena 1 (cap. II): ea îi cere să înceteze omorurile; el: „Muiere nesocotită!”, duce mâna la jungher, promite un „leac de frică”. Scena 2: ea leșină la vederea capetelor; el: „Femeia tot femeie”. Final: la Hotin, Ruxanda îl otrăvește.",
+          reper: "„leac de frică”",
+          dezvolta: "antiteza demonic–angelic, două scene și finalul"
+        },
+        {
+          titlu: "Concluzie",
+          eticheta: "final",
+          rezumat: "Autorul creează un cuplu romantic prin antiteza demonic–angelic: Lăpușneanul crud, tiranic, vindicativ; Ruxanda delicată, sensibilă, evlavioasă și supusă. Contrastul evidențiază virtuți și defecte omenești care au marcat istoria.",
+          reper: "cuplu romantic",
+          dezvolta: "reia antiteza"
+        }
+      ]
     }
   ]
 };
 
 /* ============================================================
-   8. SUBIECTUL II – TEXT EPIC ȘI TEXT DRAMATIC
+   9. SUBIECTUL II – TEXT EPIC ȘI TEXT DRAMATIC
    ============================================================ */
 const SUBIECTUL_II = {
   id: "subiectul_ii",
   titlu: "Subiectul II – text epic și text dramatic",
-  pdf: ["Subiectul II textul narativ.pdf", "Subiectul II textul dramatic.pdf"],
-  eseuri: ["Subiectul al II-lea: textul epic (narativ) și textul dramatic"],
+  pdf: ["eseuri/Subiectul II textul narativ.pdf", "eseuri/Subiectul II textul dramatic.pdf"],
   truc: "<b>teorie · epic și dramatic</b> Subiectul II: perspectiva narativă (epic) și rolul didascaliilor (dramatic).",
-  carduri: [
+  eseuri: [
+
+    // ---------- ESEUL 1 ----------
     {
-      titlu: "Epic: schema perspectivei narative",
-      eticheta: "analiza",
-      rezumat: "Ordinea: 1) idee centrală; 2) focalizare (opțional); 3) tipul de narator; 4) tipul de perspectivă; 5) gesturile, faptele, gândurile, trăirile personajelor; 6) mărci lexico-gramaticale, cu exemple; 7) concluzie. Minimum 50 de cuvinte.",
-      reper: "idee, narator, perspectivă, fapte, mărci, concluzie",
-      dezvolta: "aplică schema pe un fragment dat"
+      titlu: "Textul epic (narativ): prezentarea perspectivei narative",
+      carduri: [
+        {
+          titlu: "Epic: schema perspectivei narative",
+          eticheta: "analiza",
+          rezumat: "Ordinea: 1) idee centrală; 2) focalizare (opțional); 3) tipul de narator; 4) tipul de perspectivă; 5) gesturile, faptele, gândurile, trăirile personajelor; 6) mărci lexico-gramaticale, cu exemple; 7) concluzie. Minimum 50 de cuvinte.",
+          reper: "idee, narator, perspectivă, fapte, mărci, concluzie",
+          dezvolta: "aplică schema pe un fragment dat"
+        },
+        {
+          titlu: "Obiectivă vs. subiectivă",
+          eticheta: "tabel",
+          rezumat: "<table><tr><th></th><th>Obiectivă</th><th>Subiectivă</th></tr><tr><td>Focalizare</td><td>zero</td><td>internă</td></tr><tr><td>Narator</td><td>omniscient, omniprezent, heterodiegetic</td><td>narator-personaj (implicat), homodiegetic</td></tr><tr><td>Redă</td><td>gesturi, acțiuni, gânduri, trăiri ale personajelor</td><td>propriile gânduri, emoții, impresii; punctul de vedere propriu</td></tr><tr><td>Ton</td><td>neutru, detașat, impersonal</td><td>confesiv; introspecție</td></tr><tr><td>Mărci</td><td>persoana a III-a (verbe, pronume), în vorbirea naratorului</td><td>persoana I; adjective posesive; cuvinte evaluative; exclamații; interogații retorice; interjecții</td></tr></table>",
+          reper: "",
+          dezvolta: "caută mărcile în vorbirea naratorului"
+        }
+      ]
     },
+
+    // ---------- ESEUL 2 ----------
     {
-      titlu: "Obiectivă vs. subiectivă",
-      eticheta: "tabel",
-      rezumat: "<table><tr><th></th><th>Obiectivă</th><th>Subiectivă</th></tr><tr><td>Focalizare</td><td>zero</td><td>internă</td></tr><tr><td>Narator</td><td>omniscient, omniprezent, heterodiegetic</td><td>narator-personaj (implicat), homodiegetic</td></tr><tr><td>Redă</td><td>gesturi, acțiuni, gânduri, trăiri ale personajelor</td><td>propriile gânduri, emoții, impresii; punctul de vedere propriu</td></tr><tr><td>Ton</td><td>neutru, detașat, impersonal</td><td>confesiv; introspecție</td></tr><tr><td>Mărci</td><td>persoana a III-a (verbe, pronume), în vorbirea naratorului</td><td>persoana I; adjective posesive; cuvinte evaluative; exclamații; interogații retorice; interjecții</td></tr></table>",
-      reper: "",
-      dezvolta: "caută mărcile în vorbirea naratorului"
+      titlu: "Textul epic (narativ): prezentarea a două modalități de caracterizare a personajului",
+      carduri: [
+        {
+          titlu: "Schema analizei",
+          eticheta: "minimum 50 de cuvinte",
+          rezumat: "1) Idee centrală. 2) Perspectiva narativă (obiectivă sau subiectivă). 3) Modalitățile de caracterizare, prezentate împreună cu trăsăturile, nu separat. 4) Concluzie.",
+          reper: "directă + indirectă",
+          dezvolta: "menționează trăsăturile personajului"
+        },
+        {
+          titlu: "Cele două modalități",
+          eticheta: "directă / indirectă",
+          rezumat: "<b>Directă</b>: trăsăturile sunt numite de narator, de alte personaje sau prin autocaracterizare. <b>Indirectă</b>: trăsăturile reies din fapte, gesturi, atitudini, replici, numele personajului. Exemplu: în „Cântecul lebedei” portretul soției e direct („micuță, albă, gingașă, blândă”) și indirect, prin atitudinea ei reținută.",
+          reper: "„Asculta cu ochii mari, mirați”",
+          dezvolta: "un exemplu din fragment pentru fiecare"
+        }
+      ]
     },
+
+    // ---------- ESEUL 3 ----------
     {
-      titlu: "Dramatic: schema analizei",
-      eticheta: "analiza",
-      rezumat: "1) Introducere: textul dramatic, rolul general al didascaliilor. 2) Ideea centrală: dialog între personaje (cu numele), despre… 3) Rolul didascaliilor în fragment, cu exemple. 4) Încheiere.",
-      reper: "introducere, idee, didascalii, încheiere",
-      dezvolta: "verifică tipul de focalizare"
+      titlu: "Textul dramatic: analiza fragmentului, rolul notațiilor autorului",
+      carduri: [
+        {
+          titlu: "Dramatic: schema analizei",
+          eticheta: "analiza",
+          rezumat: "1) Introducere: textul dramatic, rolul general al didascaliilor. 2) Ideea centrală: dialog între personaje (cu numele), despre… 3) Rolul didascaliilor în fragment, cu exemple. 4) Încheiere.",
+          reper: "introducere, idee, didascalii, încheiere",
+          dezvolta: "verifică tipul de focalizare"
+        },
+        {
+          titlu: "Ce indică didascaliile",
+          eticheta: "exemple",
+          rezumat: "Actul și scena; numele personajelor; cadrul temporal și spațial (decorul); trăsături fizice sau morale; vestimentația; gesturi, mimică; intonația și tonalitatea rostirii (tare, încet, șoptit); fundalul sonor; recuzita; mișcarea scenică; starea sufletească.",
+          reper: "„(se înclină spre ea… în șoaptă)”",
+          dezvolta: "enumeră didascaliile din fragment"
+        },
+        {
+          titlu: "Trăsăturile genului dramatic",
+          eticheta: "2 trăsături",
+          rezumat: "Text conceput pentru scenă: structurat în acte și scene; dialogul ca mod de expunere (construiește subiectul, conflictul, personajele); numele personajului înaintea replicii; indicațiile scenice (didascaliile), cu litere cursive sau între paranteze, completează replicile cu gesturi și ton.",
+          reper: "dialog + didascalii",
+          dezvolta: "explică două trăsături ale genului dramatic"
+        }
+      ]
     },
+
+    // ---------- ESEUL 4 ----------
     {
-      titlu: "Ce indică didascaliile",
-      eticheta: "exemple",
-      rezumat: "Actul și scena; numele personajelor; cadrul temporal și spațial (decorul); trăsături fizice sau morale; vestimentația; gesturi, mimică; intonația și tonalitatea rostirii (tare, încet, șoptit); fundalul sonor; recuzita; mișcarea scenică; starea sufletească.",
-      reper: "„(se înclină spre ea… în șoaptă)”",
-      dezvolta: "enumeră didascaliile din fragment"
-    },
-    {
-      titlu: "Trăsăturile genului dramatic",
-      eticheta: "2 trăsături",
-      rezumat: "Text conceput pentru scenă: structurat în acte și scene; dialogul ca mod de expunere (construiește subiectul, conflictul, personajele); numele personajului înaintea replicii; indicațiile scenice (didascaliile), cu litere cursive sau între paranteze, completează replicile cu gesturi și ton.",
-      reper: "dialog + didascalii",
-      dezvolta: "explică două trăsături ale genului dramatic"
+      titlu: "Textul dramatic: prezentarea a două modalități de caracterizare a personajului",
+      carduri: [
+        {
+          titlu: "Schema",
+          eticheta: "directă / indirectă",
+          rezumat: "Introducere: textul dramatic. Idee centrală: dialog între personaje (cu nume) despre… <b>Directă</b>: realizată de autor (prin didascalii), de alte personaje sau prin autocaracterizare. <b>Indirectă</b>: trăsăturile reies din replici, limbaj, gesturi, fapte, atitudini. Concluzie.",
+          reper: "didascalii + replici",
+          dezvolta: "exemple de replici și gesturi"
+        }
+      ]
     }
   ]
 };
@@ -571,7 +1133,7 @@ const SUBIECTUL_II = {
 /* ============================================================
    LISTA OPERELOR LA ROMÂNĂ (ordinea = ordinea subtaburilor)
    ============================================================ */
-const ROMANA = [MELANCOLIE, BLAGA, PLUMB, RIGA_CRYPTO, MOARA_CU_NOROC, ION, LAPUSNEANUL, SUBIECTUL_II];
+const ROMANA = [MELANCOLIE, BLAGA_STRIVESC, LUMINA, PLUMB, RIGA_CRYPTO, MOARA_CU_NOROC, ION, LAPUSNEANUL, SUBIECTUL_II];
 
 /* ============================================================
    MATEMATICĂ (exemplu – înlocuiești cu conținutul tău)
@@ -580,13 +1142,12 @@ const MATEMATICA = [
   {
     id: "mate-exemplu",
     titlu: "Exemplu – Funcția de gradul I",
-    eseuri: ["Fișă de învățare (exemplu)"],
     truc: "Truc: a = panta, b = unde taie axa Oy.",
-    carduri: [
+    eseuri: [{ titlu: "Fișă de învățare (exemplu)", carduri: [
       { titlu: "Definiție", eticheta: "ce este", rezumat: "f(x) = ax + b, cu a ≠ 0. Graficul este o dreaptă.", reper: "f(x) = ax + b", dezvolta: "explică ce reprezintă a și b" },
       { titlu: "Formule", eticheta: "de reținut", rezumat: "Intersecția cu Oy: (0, b). Intersecția cu Ox: (−b/a, 0). Crește dacă a > 0, scade dacă a < 0.", reper: "x = −b/a", dezvolta: "arată cum afli zeroul funcției" },
       { titlu: "Exemplu rezolvat", eticheta: "model", rezumat: "f(x) = 2x − 4. Zeroul: 2x − 4 = 0, deci x = 2. Funcția crește, pentru că a = 2 > 0.", reper: "f(2) = 0", dezvolta: "rezolvă singur un exemplu similar" }
-    ]
+    ] }]
   }
 ];
 
@@ -597,13 +1158,12 @@ const FIZICA = [
   {
     id: "fizica-exemplu",
     titlu: "Exemplu – Legile lui Newton",
-    eseuri: ["Fișă de învățare (exemplu)"],
     truc: "Truc: inerție, F = m·a, acțiune–reacțiune.",
-    carduri: [
+    eseuri: [{ titlu: "Fișă de învățare (exemplu)", carduri: [
       { titlu: "Principiul I (inerției)", eticheta: "legea 1", rezumat: "Un corp rămâne în repaus sau în mișcare rectilinie uniformă dacă nu acționează nicio forță asupra lui.", reper: "inerție", dezvolta: "dă un exemplu din viața de zi cu zi" },
       { titlu: "Principiul II", eticheta: "legea 2", rezumat: "Accelerația unui corp este direct proporțională cu forța rezultantă și invers proporțională cu masa.", reper: "F = m · a", dezvolta: "rezolvă o problemă cu F, m și a" },
       { titlu: "Principiul III", eticheta: "legea 3", rezumat: "Dacă un corp acționează cu o forță asupra altuia, și al doilea acționează asupra primului cu o forță egală și de sens opus.", reper: "F₁₂ = −F₂₁", dezvolta: "explică că forțele acționează pe corpuri diferite" }
-    ]
+    ] }]
   }
 ];
 
@@ -621,7 +1181,7 @@ const MATERII = [
    PARTEA 3 – CUM FUNCȚIONEAZĂ SITE-UL (nu e nevoie să modifici)
    ################################################################ */
 const COLORI = ["#4f35d6", "#2e6bff", "#12a36e", "#e08a1e", "#c2234d", "#9b3fd1"];
-const stare = { materie: 0, subiect: 0 };
+const stare = { materie: 0, subiect: 0, eseu: 0 };
 
 /* ---- taburile principale ---- */
 function randeazaTabsPrincipale() {
@@ -641,13 +1201,21 @@ function randeazaSubtabs() {
   document.getElementById("subtabs").innerHTML = h;
 }
 
-/* ---- conținutul unei opere: eseul, trucul și cardurile ---- */
+/* ---- lista eseelor operei alese ---- */
+function randeazaEseuTabs() {
+  const s = MATERII[stare.materie].subiecte[stare.subiect];
+  let h = "";
+  s.eseuri.forEach(function (e, k) {
+    h += '<button role="tab" aria-selected="' + (k === stare.eseu) + '" onclick="alegeEseu(' + k + ')">Eseul ' + (k + 1) + ' · ' + e.titlu + '</button>';
+  });
+  document.getElementById("eseuTabs").innerHTML = h;
+}
+
+/* ---- conținutul unui eseu: titlul, trucul și cardurile ---- */
 function randeazaSubiect() {
   const s = MATERII[stare.materie].subiecte[stare.subiect];
-
-  let info = "";
-  s.eseuri.forEach(function (e) { info += '<div class="eseu">ESEU / TIP DE SUBIECT</div><p class="eseu-titlu">' + e + '</p>'; });
-  info += '<div>' + s.truc + '</div>';
+  const e = s.eseuri[stare.eseu];
+  let info = '<div class="eseu">ESEU / TIP DE SUBIECT</div><p class="eseu-titlu">' + e.titlu + '</p><div>' + s.truc + '</div>';
   if (s.pdf) {
     const pdfuri = Array.isArray(s.pdf) ? s.pdf : [s.pdf];
     pdfuri.forEach(function (fisier, index) {
@@ -658,7 +1226,7 @@ function randeazaSubiect() {
   document.getElementById("info").innerHTML = info;
 
   let chips = "", carduri = "";
-  s.carduri.forEach(function (c, k) {
+  e.carduri.forEach(function (c, k) {
     const culoare = COLORI[k % COLORI.length];
     chips += '<button class="pill" style="background:' + culoare + '" onclick="mergiLa(' + k + ')">' + c.titlu.split(":")[0].split(" ").slice(0, 2).join(" ") + '</button>';
     carduri += '<details class="card" id="card' + k + '" open style="--c:' + culoare + '">' +
@@ -674,11 +1242,12 @@ function randeazaSubiect() {
 }
 
 /* ---- acțiuni apelate din butoane ---- */
-function alegeMaterie(i) { stare.materie = i; stare.subiect = 0; randeazaTot(); }
-function alegeSubiect(j) { stare.subiect = j; randeazaSubtabs(); randeazaSubiect(); window.scrollTo(0, 0); }
+function alegeMaterie(i) { stare.materie = i; stare.subiect = 0; stare.eseu = 0; randeazaTot(); }
+function alegeSubiect(j) { stare.subiect = j; stare.eseu = 0; randeazaSubtabs(); randeazaEseuTabs(); randeazaSubiect(); window.scrollTo(0, 0); }
+function alegeEseu(k)    { stare.eseu = k; randeazaEseuTabs(); randeazaSubiect(); }
 function mergiLa(k)      { const d = document.getElementById("card" + k); d.open = true; d.scrollIntoView({ behavior: "smooth" }); }
 function deschideTot(o)  { document.querySelectorAll("details.card").forEach(function (d) { d.open = o; }); }
-function randeazaTot()   { randeazaTabsPrincipale(); randeazaSubtabs(); randeazaSubiect(); }
+function randeazaTot()   { randeazaTabsPrincipale(); randeazaSubtabs(); randeazaEseuTabs(); randeazaSubiect(); }
 
 /* ---- pornire ---- */
 randeazaTot();
