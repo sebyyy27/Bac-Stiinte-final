@@ -1,23 +1,33 @@
 /* ============================================================
    CSS 1 – CULORI (schimbi aici culorile întregului site)
+   Temă: alb / gri cu albastru. Cardurile și butoanele de
+   navigare dintre secțiunile eseului rămân colorate (vezi COLORI în app.js).
    ============================================================ */
 :root {
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  --bg: #16120f;   /* fundal pagină   */
-  --sf: #1e1b19;   /* fundal carduri  */
-  --bd: #3a3632;   /* margini          */
-  --tx: #e9e4dd;   /* text             */
-  --mu: #a59d93;   /* text estompat    */
-  --bx: #201c2e;   /* casete speciale  */
-  --ac: #8a3f00;   /* tab activ        */
+  --bg: #f1f4f8;   /* fundal pagină   */
+  --sf: #ffffff;   /* fundal carduri  */
+  --bd: #d5dce6;   /* margini          */
+  --tx: #1c2530;   /* text             */
+  --mu: #5d6a7b;   /* text estompat    */
+  --bx: #e6efff;   /* casete speciale  */
+  --ac: #1d63e0;   /* albastru: tab activ, accent */
+  --tb: #e2e8f0;   /* fundal butoane / taburi inactive */
+  --tt: #1c2530;   /* text butoane / taburi inactive   */
 }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #f6f2ec; --sf: #ffffff; --bd: #d9d1c6;
-    --tx: #26211c; --mu: #6e655b; --bx: #efeaf8;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --sf: #19212b; --bd: #2d3948;
+    --tx: #e7ecf3; --mu: #9aa8ba; --bx: #1a2a47;
+    --ac: #3d82f6; --tb: #263241; --tt: #e7ecf3;
   }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --sf: #19212b; --bd: #2d3948;
+  --tx: #e7ecf3; --mu: #9aa8ba; --bx: #1a2a47;
+  --ac: #3d82f6; --tb: #263241; --tt: #e7ecf3;
 }
 html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 
@@ -28,6 +38,7 @@ body { margin: 0; background: var(--bg); color: var(--tx); font: 16.5px/1.5 Geor
 main { max-width: 700px; margin: 0 auto; padding: 18px 16px 40px; }
 h1   { font-size: 1.8rem; margin: 6px 0 12px; }
 .mu  { color: var(--mu); }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--ac); outline-offset: 2px; }
 
 /* ============================================================
    CSS 3 – TABURI PRINCIPALE (Română / Matematică / Fizică)
@@ -35,20 +46,20 @@ h1   { font-size: 1.8rem; margin: 6px 0 12px; }
 .tabs-principale { display: flex; gap: 8px; margin-bottom: 10px; }
 .tabs-principale button {
   flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--bd);
-  background: #3a3836; color: #fff; font: 700 1rem system-ui, sans-serif; cursor: pointer;
+  background: var(--tb); color: var(--tt); font: 700 1rem system-ui, sans-serif; cursor: pointer;
 }
-.tabs-principale button[aria-selected="true"] { background: var(--ac); border-color: var(--ac); }
+.tabs-principale button[aria-selected="true"] { background: var(--ac); border-color: var(--ac); color: #fff; }
 
 /* ============================================================
    CSS 4 – SUBTABURI (titlul operei; derulează pe orizontală)
    ============================================================ */
 .subtabs { display: flex; gap: 8px; overflow-x: auto; padding: 8px; margin-bottom: 10px;
-           background: rgba(128,128,128,.1); border-radius: 12px; }
+           background: var(--sf); border: 1px solid var(--bd); border-radius: 12px; }
 .subtabs button {
   flex: none; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--bd);
-  background: #3a3836; color: #fff; font: 600 .9rem system-ui, sans-serif; cursor: pointer; white-space: nowrap;
+  background: var(--tb); color: var(--tt); font: 600 .9rem system-ui, sans-serif; cursor: pointer; white-space: nowrap;
 }
-.subtabs button[aria-selected="true"] { background: var(--ac); border-color: var(--ac); }
+.subtabs button[aria-selected="true"] { background: var(--ac); border-color: var(--ac); color: #fff; }
 
 /* ============================================================
    CSS 4b – ESEURILE UNEI OPERE (listă, fiecare cu titlul lui)
@@ -56,26 +67,28 @@ h1   { font-size: 1.8rem; margin: 6px 0 12px; }
 .eseu-tabs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
 .eseu-tabs button { text-align: left; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--bd);
   background: var(--sf); color: var(--tx); font: 600 .88rem system-ui, sans-serif; cursor: pointer; }
-.eseu-tabs button[aria-selected="true"] { border-color: var(--ac); box-shadow: inset 5px 0 0 var(--ac); }
+.eseu-tabs button[aria-selected="true"] { border-color: var(--ac); background: var(--bx); box-shadow: inset 5px 0 0 var(--ac); }
 
 /* ============================================================
    CSS 5 – CASETA CU EȘEUL ȘI TRUCUL
    ============================================================ */
 .info { background: var(--sf); border: 1px solid var(--bd); border-radius: 16px; padding: 10px 16px; margin: 10px 0; }
-.info .eseu { font: 700 .85rem system-ui, sans-serif; color: var(--mu); margin-bottom: 2px; }
+.info .eseu { font: 700 .85rem system-ui, sans-serif; color: var(--ac); margin-bottom: 2px; }
 .info .eseu-titlu { margin: 0 0 8px; }
 
 /* ============================================================
-   CSS 6 – BUTOANE ȘI CHIP-URI DE NAVIGARE
+   CSS 6 – BUTOANE ȘI CHIP-URI DE NAVIGARE (chip-urile rămân colorate)
    ============================================================ */
-.btn  { border: 1px solid var(--bd); background: #3a3836; color: #fff; border-radius: 10px;
+.btn  { border: 1px solid var(--bd); background: var(--tb); color: var(--tt); border-radius: 10px;
         padding: 9px 12px; font: 600 .88rem system-ui, sans-serif; cursor: pointer; margin-right: 6px;
         text-decoration: none; display: inline-block; }
+.btn:hover { border-color: var(--ac); color: var(--ac); }
 .pill { display: inline-block; border: 0; border-radius: 999px; padding: 6px 12px; margin: 0 5px 7px 0;
         color: #fff; font: 600 .82rem system-ui, sans-serif; cursor: pointer; }
 
 /* ============================================================
    CSS 7 – CARDURI (o parte din fișă: introducere, temă etc.)
+   Culoarea fiecărui card vine din --c (setată în app.js).
    ============================================================ */
 details.card { background: var(--sf); border: 1px solid var(--bd); border-left: 7px solid var(--c);
                border-radius: 16px; margin: 11px 0; }
