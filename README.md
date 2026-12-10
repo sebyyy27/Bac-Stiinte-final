@@ -31,7 +31,7 @@ cu fișe pe carduri, scheme și repere de memorare.
 
 Scopul este simplu: să găsești repede informația importantă și să recapitulezi eficient, fără să cauți prin zeci de pagini.
 
-> 💡 Tot site-ul este **un singur fișier HTML**, fără instalare și fără biblioteci externe. Îl deschizi în browser și gata.
+
 
 ---
 
