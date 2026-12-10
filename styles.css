@@ -1,0 +1,96 @@
+/* ============================================================
+   CSS 1 – CULORI (schimbi aici culorile întregului site)
+   ============================================================ */
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #16120f;   /* fundal pagină   */
+  --sf: #1e1b19;   /* fundal carduri  */
+  --bd: #3a3632;   /* margini          */
+  --tx: #e9e4dd;   /* text             */
+  --mu: #a59d93;   /* text estompat    */
+  --bx: #201c2e;   /* casete speciale  */
+  --ac: #8a3f00;   /* tab activ        */
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f6f2ec; --sf: #ffffff; --bd: #d9d1c6;
+    --tx: #26211c; --mu: #6e655b; --bx: #efeaf8;
+  }
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+/* ============================================================
+   CSS 2 – BAZĂ (text, titluri, pagină)
+   ============================================================ */
+body { margin: 0; background: var(--bg); color: var(--tx); font: 16.5px/1.5 Georgia, 'Times New Roman', serif; }
+main { max-width: 700px; margin: 0 auto; padding: 18px 16px 40px; }
+h1   { font-size: 1.8rem; margin: 6px 0 12px; }
+.mu  { color: var(--mu); }
+
+/* ============================================================
+   CSS 3 – TABURI PRINCIPALE (Română / Matematică / Fizică)
+   ============================================================ */
+.tabs-principale { display: flex; gap: 8px; margin-bottom: 10px; }
+.tabs-principale button {
+  flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--bd);
+  background: #3a3836; color: #fff; font: 700 1rem system-ui, sans-serif; cursor: pointer;
+}
+.tabs-principale button[aria-selected="true"] { background: var(--ac); border-color: var(--ac); }
+
+/* ============================================================
+   CSS 4 – SUBTABURI (titlul operei; derulează pe orizontală)
+   ============================================================ */
+.subtabs { display: flex; gap: 8px; overflow-x: auto; padding: 8px; margin-bottom: 10px;
+           background: rgba(128,128,128,.1); border-radius: 12px; }
+.subtabs button {
+  flex: none; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--bd);
+  background: #3a3836; color: #fff; font: 600 .9rem system-ui, sans-serif; cursor: pointer; white-space: nowrap;
+}
+.subtabs button[aria-selected="true"] { background: var(--ac); border-color: var(--ac); }
+
+/* ============================================================
+   CSS 4b – ESEURILE UNEI OPERE (listă, fiecare cu titlul lui)
+   ============================================================ */
+.eseu-tabs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.eseu-tabs button { text-align: left; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--bd);
+  background: var(--sf); color: var(--tx); font: 600 .88rem system-ui, sans-serif; cursor: pointer; }
+.eseu-tabs button[aria-selected="true"] { border-color: var(--ac); box-shadow: inset 5px 0 0 var(--ac); }
+
+/* ============================================================
+   CSS 5 – CASETA CU EȘEUL ȘI TRUCUL
+   ============================================================ */
+.info { background: var(--sf); border: 1px solid var(--bd); border-radius: 16px; padding: 10px 16px; margin: 10px 0; }
+.info .eseu { font: 700 .85rem system-ui, sans-serif; color: var(--mu); margin-bottom: 2px; }
+.info .eseu-titlu { margin: 0 0 8px; }
+
+/* ============================================================
+   CSS 6 – BUTOANE ȘI CHIP-URI DE NAVIGARE
+   ============================================================ */
+.btn  { border: 1px solid var(--bd); background: #3a3836; color: #fff; border-radius: 10px;
+        padding: 9px 12px; font: 600 .88rem system-ui, sans-serif; cursor: pointer; margin-right: 6px;
+        text-decoration: none; display: inline-block; }
+.pill { display: inline-block; border: 0; border-radius: 999px; padding: 6px 12px; margin: 0 5px 7px 0;
+        color: #fff; font: 600 .82rem system-ui, sans-serif; cursor: pointer; }
+
+/* ============================================================
+   CSS 7 – CARDURI (o parte din fișă: introducere, temă etc.)
+   ============================================================ */
+details.card { background: var(--sf); border: 1px solid var(--bd); border-left: 7px solid var(--c);
+               border-radius: 16px; margin: 11px 0; }
+details.card summary { display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+                       padding: 14px 16px; cursor: pointer; font: 600 1.04rem system-ui, sans-serif; list-style: none; }
+details.card summary::-webkit-details-marker { display: none; }
+.eticheta { font-size: .8rem; font-weight: 500; color: var(--c); text-align: right; }
+.card-corp { padding: 0 16px 14px; }
+.eticheta-camp { font: 700 .78rem system-ui, sans-serif; color: var(--c); margin: 10px 0 3px; }
+.reper { border-left: 4px solid var(--c); padding: 2px 0 2px 12px; margin: 4px 0 6px; font-style: italic; }
+.dezvolta { background: var(--bx); border-radius: 12px; padding: 8px 14px; margin-top: 10px; }
+
+/* ============================================================
+   CSS 8 – TABEL (folosit la „Obiectivă vs. subiectivă”)
+   ============================================================ */
+table { width: 100%; border-collapse: collapse; font: .84rem system-ui, sans-serif; }
+td, th { border: 1px solid var(--bd); padding: 5px 6px; text-align: left; vertical-align: top; }
+th { background: var(--bx); }

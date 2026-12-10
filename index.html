@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BAC – Fișe de învățare</title>
+<meta name="claude:search" content="Site de învățare pentru BAC cu trei materii (Română, Matematică, Fizică). La Română are fișe pe opere cu rezumat, citate și teoria pentru Subiectul II. Aspect cu taburi și carduri colorate, tematică închisă sau deschisă.">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+
+<body>
+<main>
+
+<!-- ===== ANTET ===== -->
+<h1>BAC – Fișe de învățare</h1>
+
+<!-- ===== TABURI PRINCIPALE (se completează din JS) ===== -->
+<div class="tabs-principale" id="tabsPrincipale"></div>
+
+<!-- ===== SUBTABURI (titlurile operelor) ===== -->
+<div class="subtabs" id="subtabs"></div>
+
+<!-- ===== ESEURILE OPEREI (unul sau mai multe) ===== -->
+<div class="eseu-tabs" id="eseuTabs"></div>
+
+<!-- ===== EȘEUL + TRUCUL ===== -->
+<div class="info" id="info"></div>
+
+<!-- ===== BUTOANE ȘI NAVIGARE RAPIDĂ ===== -->
+<div>
+  <button class="btn" onclick="deschideTot(false)">Închide toate</button>
+  <button class="btn" onclick="deschideTot(true)">Deschide toate</button>
+</div>
+<div id="chips" style="margin-top:10px"></div>
+
+<!-- ===== CARDURILE ===== -->
+<div id="carduri"></div>
+
+
+</main>
+</body>
+</html>
