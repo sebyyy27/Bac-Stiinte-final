@@ -178,10 +178,10 @@ Ai o întrebare, o sugestie sau vrei să ajuți proiectul? Scrie-mi:
 
 <div align="center">
 
-[![Instagram personal](https://img.shields.io/badge/Instagram-personal-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/NUME_UTILIZATOR_PERSONAL)
-[![Instagram firmă](https://img.shields.io/badge/Instagram-firm%C4%83-C13584?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/NUME_UTILIZATOR_FIRMA)
-[![Telegram](https://img.shields.io/badge/Telegram-personal-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/NUME_UTILIZATOR_TELEGRAM)
-[![Email](https://img.shields.io/badge/Email-scrie--mi-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:adresa@exemplu.ro)
+[![Instagram personal](https://img.shields.io/badge/Instagram-personal-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/alexandru.abel3/)
+[![Instagram firmă](https://img.shields.io/badge/Instagram-firm%C4%83-C13584?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/bacpack2026)
+[![Telegram](https://img.shields.io/badge/Telegram-personal-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/sebyy27)
+[![Email](https://img.shields.io/badge/Email-scrie--mi-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:backpackro@outlook.com)
 
 </div>
 
