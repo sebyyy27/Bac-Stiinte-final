@@ -18,7 +18,7 @@
 const MELANCOLIE = {
   id: "melancolie",
   titlu: "„Melancolie” – Tudor Arghezi",
-  pdf: "eseuri/Melancolie_Arghezi_eseu.pdf",
+  pdf: "Melancolie_Arghezi_eseu.pdf",
   truc: "<b>Arghezi · modernism</b> Truc: lac, ore, jind.",
   eseuri: [
 
@@ -79,7 +79,7 @@ const MELANCOLIE = {
 const BLAGA_STRIVESC = {
   id: "blaga_strivesc",
   titlu: "„Eu nu strivesc corola de minuni a lumii” – Lucian Blaga",
-  pdf: "eseuri/Eu nu strivesc corola de minuni a lumii_eseu.pdf",
+  pdf: "Eu nu strivesc corola de minuni a lumii_eseu.pdf",
   truc: "<b>Eu nu strivesc… · modernism</b> Truc: eu – alții, lumina mea – lumina altora.",
   eseuri: [
 
@@ -140,6 +140,7 @@ const BLAGA_STRIVESC = {
 const LUMINA = {
   id: "lumina",
   titlu: "„Lumina” – Lucian Blaga",
+   pdf: "lumina.pdf",
   truc: "<b>Blaga · modernism</b> Truc: lumina = iubirea + lumina primordială. Structură circulară.",
   eseuri: [
 
@@ -214,7 +215,7 @@ const LUMINA = {
 const PLUMB = {
   id: "plumb",
   titlu: "„Plumb” – George Bacovia",
-  pdf: "eseuri/Plumb_eseu (1).pdf",
+  pdf: "Plumb_eseu (1).pdf",
   truc: "<b>Bacovia · simbolism</b> Truc: cavou, iubire moartă, aripi de plumb.",
   eseuri: [
 
@@ -282,7 +283,7 @@ const PLUMB = {
 const RIGA_CRYPTO = {
   id: "riga_crypto",
   titlu: "„Riga Crypto și lapona Enigel” – Ion Barbu",
-  pdf: "eseuri/Riga Crypto și lapona Enigel_eseu.pdf",
+  pdf: "Riga Crypto și lapona Enigel_eseu.pdf",
   truc: "<b>Barbu · modernism</b> Truc: Crypto jos, Enigel sus, soarele-înțelept.",
   eseuri: [
 
@@ -336,7 +337,7 @@ const RIGA_CRYPTO = {
 const MOARA_CU_NOROC = {
   id: "moara_cu_noroc",
   titlu: "„Moara cu noroc” – Ioan Slavici",
-  pdf: "eseuri/Moara cu noroc_eseu.pdf",
+  pdf: "Moara cu noroc_eseu.pdf",
   truc: "<b>Slavici · nuvelă</b> Truc: han, bani, stejar. Titlu ironic = destin implacabil.",
   eseuri: [
 
@@ -530,7 +531,7 @@ const MOARA_CU_NOROC = {
 const ION = {
   id: "ion",
   titlu: "„Ion” – Liviu Rebreanu",
-  pdf: "eseuri/Ion_eseu.pdf",
+  pdf: "Ion_eseu.pdf",
   truc: "<b>Rebreanu · roman</b> Truc: verosimil, obiectiv, drum. Titlu = exponent al țărănimii.",
   eseuri: [
 
@@ -717,7 +718,7 @@ const ION = {
 const LAPUSNEANUL = {
   id: "lapusneanul",
   titlu: "„Alexandru Lăpușneanul” – Costache Negruzzi",
-  pdf: "eseuri/Alexandru Lăpușneanul_eseu.pdf",
+  pdf: "Alexandru Lăpușneanul_eseu.pdf",
   truc: "<b>Negruzzi · nuvelă istorică</b> Truc: 4 capitole, 4 mottouri. Demonic–angelic.",
   eseuri: [
 
@@ -904,7 +905,7 @@ const LAPUSNEANUL = {
 const SUBIECTUL_II = {
   id: "subiectul_ii",
   titlu: "Subiectul II – text epic și text dramatic",
-  pdf: ["eseuri/Subiectul II textul narativ.pdf", "eseuri/Subiectul II textul dramatic.pdf"],
+  pdf: ["Subiectul II textul narativ.pdf", "Subiectul II textul dramatic.pdf"],
   truc: "<b>teorie · epic și dramatic</b> Subiectul II: perspectiva narativă (epic) și rolul didascaliilor (dramatic).",
   eseuri: [
 
@@ -1005,8 +1006,8 @@ const ROMANA = [MELANCOLIE, BLAGA_STRIVESC, LUMINA, PLUMB, RIGA_CRYPTO, MOARA_CU
 const MATEMATICA = [
   {
     id: "mate-exemplu",
-    titlu: "Exemplu – Funcția de gradul I",
-    truc: "Truc: a = panta, b = unde taie axa Oy.",
+    titlu: "Test",
+    truc: "test",
     eseuri: [{ titlu: "Fișă de învățare (exemplu)", carduri: [
       { titlu: "Definiție", eticheta: "ce este", rezumat: "f(x) = ax + b, cu a ≠ 0. Graficul este o dreaptă.", reper: "f(x) = ax + b", dezvolta: "explică ce reprezintă a și b" },
       { titlu: "Formule", eticheta: "de reținut", rezumat: "Intersecția cu Oy: (0, b). Intersecția cu Ox: (−b/a, 0). Crește dacă a > 0, scade dacă a < 0.", reper: "x = −b/a", dezvolta: "arată cum afli zeroul funcției" },
@@ -1021,8 +1022,8 @@ const MATEMATICA = [
 const FIZICA = [
   {
     id: "fizica-exemplu",
-    titlu: "Exemplu – Legile lui Newton",
-    truc: "Truc: inerție, F = m·a, acțiune–reacțiune.",
+    titlu: "test",
+    truc: "test",
     eseuri: [{ titlu: "Fișă de învățare (exemplu)", carduri: [
       { titlu: "Principiul I (inerției)", eticheta: "legea 1", rezumat: "Un corp rămâne în repaus sau în mișcare rectilinie uniformă dacă nu acționează nicio forță asupra lui.", reper: "inerție", dezvolta: "dă un exemplu din viața de zi cu zi" },
       { titlu: "Principiul II", eticheta: "legea 2", rezumat: "Accelerația unui corp este direct proporțională cu forța rezultantă și invers proporțională cu masa.", reper: "F = m · a", dezvolta: "rezolvă o problemă cu F, m și a" },
