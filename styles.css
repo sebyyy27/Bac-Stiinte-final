@@ -107,3 +107,13 @@ details.card summary::-webkit-details-marker { display: none; }
 table { width: 100%; border-collapse: collapse; font: .84rem system-ui, sans-serif; }
 td, th { border: 1px solid var(--bd); padding: 5px 6px; text-align: left; vertical-align: top; }
 th { background: var(--bx); }
+
+/* ============================================================
+   CSS 9 – SUBSOL (despre, contact, note)
+   ============================================================ */
+.subsol { margin-top: 36px; padding-top: 22px; border-top: 2px solid var(--ac); }
+.subsol-coloane { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px 24px; }
+.subsol h2 { font: 700 1rem system-ui, sans-serif; color: var(--ac); margin: 0 0 8px; }
+.subsol p { margin: 0 0 10px; font-size: .92rem; color: var(--mu); }
+.contact-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.contact-lista .btn { margin-right: 0; }
