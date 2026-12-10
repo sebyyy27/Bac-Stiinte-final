@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📚 BAC – Fișe de învățare
+# 📚 BACpack
 
 ### Învață organizat. Recapitulează eficient. Pregătește-te pentru BAC!
 
@@ -27,7 +27,7 @@ cu fișe pe carduri, scheme și repere de memorare.
 
 ## ✨ Despre proiect
 
-**BAC – Fișe de învățare** este un site educațional creat pentru a face învățarea și recapitularea pentru Bacalaureat mai organizate. Materialele sunt grupate pe discipline, într-un format intuitiv, ușor de parcurs și potrivit și pe telefon.
+**BACpack** este un site educațional creat pentru a face învățarea și recapitularea pentru Bacalaureat mai organizate. Materialele sunt grupate pe discipline, într-un format intuitiv, ușor de parcurs și potrivit și pe telefon.
 
 Scopul este simplu: să găsești repede informația importantă și să recapitulezi eficient, fără să cauți prin zeci de pagini.
 
