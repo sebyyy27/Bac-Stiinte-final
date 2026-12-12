@@ -1001,19 +1001,70 @@ const SUBIECTUL_II = {
 const ROMANA = [MELANCOLIE, BLAGA_STRIVESC, LUMINA, PLUMB, RIGA_CRYPTO, MOARA_CU_NOROC, ION, LAPUSNEANUL, SUBIECTUL_II];
 
 /* ============================================================
-   MATEMATICĂ (exemplu – înlocuiești cu conținutul tău)
+   MATEMATICĂ – teorie + un exemplu pe card
+   M(subtab, truc, fișe) · F(titlu fișă, carduri) · C(titlu, etichetă, teorie, formulă, exemplu)
    ============================================================ */
+const C = (titlu, eticheta, rezumat, reper, dezvolta) => ({ titlu, eticheta, rezumat, reper, dezvolta });
+const F = (titlu, ...carduri) => ({ titlu, carduri });
+const M = (titlu, truc, ...eseuri) => ({ titlu, truc, eseuri });
+
 const MATEMATICA = [
-  {
-    id: "mate-exemplu",
-    titlu: "Test",
-    truc: "test",
-    eseuri: [{ titlu: "Fișă de învățare (exemplu)", carduri: [
-      { titlu: "Definiție", eticheta: "ce este", rezumat: "f(x) = ax + b, cu a ≠ 0. Graficul este o dreaptă.", reper: "f(x) = ax + b", dezvolta: "explică ce reprezintă a și b" },
-      { titlu: "Formule", eticheta: "de reținut", rezumat: "Intersecția cu Oy: (0, b). Intersecția cu Ox: (−b/a, 0). Crește dacă a > 0, scade dacă a < 0.", reper: "x = −b/a", dezvolta: "arată cum afli zeroul funcției" },
-      { titlu: "Exemplu rezolvat", eticheta: "model", rezumat: "f(x) = 2x − 4. Zeroul: 2x − 4 = 0, deci x = 2. Funcția crește, pentru că a = 2 > 0.", reper: "f(2) = 0", dezvolta: "rezolvă singur un exemplu similar" }
-    ] }]
-  }
+M("Funcții", "O funcție dă fiecărui x o singură valoare.",
+  F("Definiție, imagine, grafic",
+    C("Funcția", "definiție", "f : A → B (A, B nevide) asociază <b>fiecărui</b> x ∈ A <b>un singur</b> f(x) ∈ B. A = domeniul de definiție, B = codomeniul.<br>Se poate da prin diagramă, tabel de valori sau lege.", "f : A → B, x ↦ f(x)", "f : {−1, 1, 2} → {1, 3, 5, 7, 9}, f(x) = 2x + 3: f(−1) = 1, f(1) = 5, f(2) = 7."),
+    C("Imagine, grafic, egalitate", "definiții", "Imaginea: Im f = {f(x) | x ∈ A} ⊆ B. Graficul: G<sub>f</sub> = {(x, f(x)) | x ∈ A}.<br>f = g dacă au același domeniu, același codomeniu și f(x) = g(x) pentru orice x ∈ A.", "Im f ⊆ B", "Pentru f de mai sus, Im f = {1, 5, 7}.")),
+  F("Injectivitate, surjectivitate, bijectivitate",
+    C("Funcția injectivă", "definiție", "x₁ ≠ x₂ ⇒ f(x₁) ≠ f(x₂). Echivalent: f(x₁) = f(x₂) ⇒ x₁ = x₂.<br>Grafic: orice paralelă la Ox dusă prin punctele codomeniului taie graficul <b>cel mult</b> o dată.", "f(x₁) = f(x₂) ⇒ x₁ = x₂", "f : ℤ → ℤ, f(x) = 3x + 2. Din 3x₁ + 2 = 3x₂ + 2 rezultă x₁ = x₂, deci f e injectivă."),
+    C("Funcția surjectivă", "definiție", "Pentru orice y ∈ B există x ∈ A cu f(x) = y. Echivalent: f(A) = B.<br>Grafic: orice paralelă la Ox dusă prin punctele codomeniului taie graficul <b>cel puțin</b> o dată.", "Im f = B", "f : {−1, 0, 1, 2} → {1, 2, 3} cu valorile 1, 2, 3, 3 este surjectivă (dar nu injectivă)."),
+    C("Funcția bijectivă", "inj. + surj.", "f este bijectivă dacă este injectivă și surjectivă: ecuația f(x) = y are exact o soluție pentru orice y ∈ B.", "exact o soluție", "f : ℝ → ℝ, f(x) = x³ este bijectivă."))),
+
+M("Funcția putere", "Exponent par: simetrie față de Oy. Impar: față de O.",
+  F("Funcția putere cu exponent natural",
+    C("Definiție", "n ∈ ℕ*", "f : ℝ → ℝ, f(x) = x<sup>n</sup>. Pe (0, 1): x<sup>n+1</sup> &lt; x<sup>n</sup>. Pe (1, ∞): x<sup>n+1</sup> &gt; x<sup>n</sup>.", "f(x) = xⁿ", "Pentru x = 2: 2³ &gt; 2². Pentru x = 1/2: (1/2)³ &lt; (1/2)²."),
+    C("Exponent par și impar", "proprietăți", "<table><tr><th></th><th>x<sup>2k</sup></th><th>x<sup>2k+1</sup></th></tr><tr><td>Paritate</td><td>pară</td><td>impară</td></tr><tr><td>Simetrie</td><td>față de Oy</td><td>față de O</td></tr><tr><td>Monotonie</td><td>descrescătoare pe (−∞, 0], crescătoare pe [0, ∞)</td><td>crescătoare pe ℝ</td></tr><tr><td>Curbură</td><td>convexă pe ℝ</td><td>concavă pe (−∞, 0], convexă pe [0, ∞)</td></tr><tr><td>Semn</td><td>f(x) ≥ 0</td><td>semnul lui x</td></tr><tr><td>Bijectivă</td><td>nu</td><td>da</td></tr></table>", "k ∈ ℕ*", "x⁴ = x² ⇔ x²(x² − 1) = 0 ⇔ x ∈ {−1, 0, 1}."))),
+
+M("Trigonometrie", "sin = ordonata, cos = abscisa.",
+  F("Triunghiul dreptunghic",
+    C("Rapoarte trigonometrice", "unghi ascuțit", "În ΔABC cu m(A) = 90°: a = ipotenuza, b și c = catetele.<br>sin B = b/a (opusă/ipotenuză), cos B = c/a (alăturată/ipotenuză), tg B = b/c, ctg B = c/b.", "sin² B + cos² B = 1", "b = 3, c = 4, a = 5: sin B = 3/5, cos B = 4/5, tg B = 3/4."),
+    C("Valori uzuale", "tabel", "<table><tr><th></th><th>π/6</th><th>π/4</th><th>π/3</th></tr><tr><td>sin</td><td>1/2</td><td>√2/2</td><td>√3/2</td></tr><tr><td>cos</td><td>√3/2</td><td>√2/2</td><td>1/2</td></tr><tr><td>tg</td><td>√3/3</td><td>1</td><td>√3</td></tr><tr><td>ctg</td><td>√3</td><td>1</td><td>√3/3</td></tr></table>", "", "sin²(π/6) + cos²(π/6) = 1/4 + 3/4 = 1.")),
+  F("Cercul trigonometric și formule",
+    C("Sinus și cosinus", "definiție", "Cercul trigonometric: centrul în origine, raza 1, A(1, 0). Pentru t ∈ [0, 2π] există un unic punct M pe cerc astfel încât arcul AM, măsurat în sens trigonometric, are măsura t. Atunci sin t = y<sub>M</sub> și cos t = x<sub>M</sub>.<br>Prin periodicitate (perioada 2π), funcțiile se definesc pe ℝ.", "M(cos t, sin t)", "Pentru t = π/2 punctul este M(0, 1): cos t = 0, sin t = 1."),
+    C("Sume și diferențe", "formule", "cos(a ± b) = cos a · cos b ∓ sin a · sin b<br>sin(a ± b) = sin a · cos b ± cos a · sin b<br>tg(a ± b) = (tg a ± tg b) / (1 ∓ tg a · tg b)", "tg α = sin α / cos α, cos α ≠ 0", "cos(π/3 − π/6) = (1/2)(√3/2) + (√3/2)(1/2) = √3/2."))),
+
+M("Puteri și logaritmi", "Logaritmul este exponentul.",
+  F("Puteri, radicali, logaritmi",
+    C("Puteri", "a, b &gt; 0", "a⁰ = 1, a<sup>−n</sup> = 1/a<sup>n</sup>, a<sup>m/k</sup> = <sup>k</sup>√(a<sup>m</sup>) (k ≥ 2).<br>a<sup>x</sup>·a<sup>y</sup> = a<sup>x+y</sup>; a<sup>x</sup> : a<sup>y</sup> = a<sup>x−y</sup>; (a<sup>x</sup>)<sup>y</sup> = a<sup>xy</sup>; (ab)<sup>x</sup> = a<sup>x</sup>b<sup>x</sup>; (a/b)<sup>x</sup> = a<sup>x</sup>/b<sup>x</sup>.", "aˣ · aʸ = aˣ⁺ʸ", "(3/2)ˣ = (4/9)⁴ ⇔ (3/2)ˣ = (3/2)⁻⁸ ⇔ x = −8."),
+    C("Radicali", "a, b ≥ 0", "<sup>n</sup>√(ab) = <sup>n</sup>√a · <sup>n</sup>√b; <sup>n</sup>√(a/b) = <sup>n</sup>√a / <sup>n</sup>√b (b ≠ 0); (<sup>n</sup>√a)<sup>k</sup> = <sup>n</sup>√(a<sup>k</sup>); <sup>m</sup>√(<sup>n</sup>√a) = <sup>mn</sup>√a.<br>La ordin par verifică mereu condițiile de existență și de semn.", "√(a²) = |a|", "√(x+1) = x − 5, cu x ≥ 5: x + 1 = (x − 5)² ⇒ x ∈ {3, 8}. Soluția este x = 8."),
+    C("Logaritmi", "a &gt; 0, a ≠ 1", "log<sub>a</sub>c = b ⇔ a<sup>b</sup> = c, c &gt; 0. lg = baza 10, ln = baza e.<br>log<sub>a</sub>(xy) = log<sub>a</sub>x + log<sub>a</sub>y; log<sub>a</sub>(x/y) = log<sub>a</sub>x − log<sub>a</sub>y; log<sub>a</sub>x<sup>b</sup> = b·log<sub>a</sub>x (x, y &gt; 0).<br>Schimbarea bazei: log<sub>a</sub>x = log<sub>c</sub>x / log<sub>c</sub>a.", "a^(logₐc) = c", "log₀,₁(3x − 1) = −1 ⇔ 3x − 1 = 10 ⇔ x = 11/3."))),
+
+M("Numere complexe", "i² = −1. La împărțire amplifici cu conjugatul.",
+  F("Forma algebrică",
+    C("Definiție", "z = a + bi", "a, b ∈ ℝ, i² = −1. Re z = a, Im z = b.<br>a + bi = c + di ⇔ a = c și b = d. ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ.", "i² = −1", "(3 + i)(2 − i) − (−i − 3) = 10, deci numărul este real."),
+    C("Conjugat și modul", "definiții", "Conjugatul: z̄ = a − bi. Modulul: |z| = √(a² + b²). Opusul: −z = −a − bi.", "z · z̄ = |z|²", "z = 1/2 + (√3/2)i: |z| = √(1/4 + 3/4) = 1."),
+    C("Operații", "proprietăți", "Adunarea și înmulțirea sunt comutative și asociative; înmulțirea e distributivă față de adunare. Elemente neutre: 0 și 1.<br>Pentru z ≠ 0: z⁻¹ = (a − bi)/(a² + b²).", "amplificare cu conjugatul", "(7 + 3i)/(5 − i) = (7 + 3i)(5 + i)/26 = 16/13 + (11/13)i."))),
+
+M("Progresii", "Rația = diferența a doi termeni consecutivi.",
+  F("Progresii aritmetice",
+    C("Definiție și termen general", "rația r", "a<sub>n+1</sub> − a<sub>n</sub> = r, pentru orice n ≥ 1.<br>a<sub>n</sub> = a₁ + (n − 1)·r.", "aₙ = a₁ + (n−1)r", "1, 7, 13, 19, …: r = 6, a₁₀ = 1 + 9·6 = 55."),
+    C("Media aritmetică", "n ≥ 2", "Fiecare termen, începând cu al doilea, este media vecinilor: a<sub>n</sub> = (a<sub>n−1</sub> + a<sub>n+1</sub>)/2.", "2b = a + c", "x − 3, 4, x + 3: 8 = 2x ⇒ x = 4."))),
+
+M("Combinatorică", "Submulțimi: nu contează ordinea.",
+  F("Combinări și binomul lui Newton",
+    C("Combinări", "0 ≤ k ≤ n", "C<sub>n</sub><sup>k</sup> = n!/(k!(n−k)!) = numărul submulțimilor cu k elemente.<br>C<sub>n</sub><sup>k</sup> = C<sub>n</sub><sup>n−k</sup>; C<sub>n</sub><sup>k</sup> = C<sub>n−1</sub><sup>k</sup> + C<sub>n−1</sub><sup>k−1</sup> (triunghiul lui Pascal).", "C(n,0) + … + C(n,n) = 2ⁿ", "Submulțimi cu 2 elemente ale lui {1, …, 6}: C(6,2) = 15."),
+    C("Binomul lui Newton", "n + 1 termeni", "(a + b)<sup>n</sup> = C<sub>n</sub><sup>0</sup>a<sup>n</sup> + C<sub>n</sub><sup>1</sup>a<sup>n−1</sup>b + … + C<sub>n</sub><sup>n</sup>b<sup>n</sup>.<br>Coeficienții egal depărtați de capete sunt egali.", "Tₖ₊₁ = C(n,k) aⁿ⁻ᵏ bᵏ", "(x − 2)⁵ = x⁵ − 10x⁴ + 40x³ − 80x² + 80x − 32.")),
+  F("Probabilități",
+    C("Probabilitatea", "model de redactare", "p = nr. cazuri favorabile / nr. cazuri posibile. Scrie separat cele două numere, apoi raportul.", "p = favorabile / posibile", "Pătrat perfect din {1, …, 100}: 10 favorabile din 100, p = 1/10."))),
+
+M("Geometrie analitică", "Paralele: pante egale. Perpendiculare: produsul −1.",
+  F("Dreapta în plan",
+    C("Panta", "coeficient unghiular", "Tangenta unghiului făcut de dreaptă cu sensul pozitiv al axei Ox. Dreptele verticale nu au pantă.<br>m<sub>AB</sub> = (y<sub>B</sub> − y<sub>A</sub>)/(x<sub>B</sub> − x<sub>A</sub>), x<sub>A</sub> ≠ x<sub>B</sub>.", "m = tg α", "A(−1, −1), B(3, 3): m = 4/4 = 1."),
+    C("Ecuațiile dreptei", "forme", "Generală: ax + by + c = 0 (a ≠ 0 sau b ≠ 0). Explicită: y = mx + n. Verticală: x = a.<br>Prin M(x₀, y₀), cu panta m: y − y₀ = m(x − x₀).", "y − y₀ = m(x − x₀)", "Prin (1, 2) și (0, −1): m = 3, deci y = 3x − 1. Punctul (2, 5) verifică, deci cele trei puncte sunt coliniare."),
+    C("Paralele și perpendiculare", "condiții", "d₁ ∥ d₂ ⇔ m₁ = m₂ (drepte distincte). d₁ ⊥ d₂ ⇔ m₁ · m₂ = −1.", "m₁ · m₂ = −1", "x + y = 0 are m = −1. x + αy = 0 este perpendiculară pe ea pentru α = −1."))),
+
+M("Asimptote", "Verticale: la capetele domeniului. Orizontale: la ±∞.",
+  F("Asimptote verticale și orizontale",
+    C("Asimptota verticală", "x = x₀", "x = x₀ (punct de acumulare al domeniului) este asimptotă verticală dacă o limită laterală a lui f în x₀ este +∞ sau −∞. Află întâi domeniul.", "limită laterală infinită", "f(x) = 1/(x − 1): limita la dreapta în 1 este +∞, deci x = 1."),
+    C("Asimptota orizontală", "y = l", "Dacă lim f(x) = l ∈ ℝ pentru x → +∞ (sau −∞), dreapta y = l este asimptotă orizontală spre +∞ (sau −∞).", "lim f(x) = l", "f(x) = (x + 1)/(x − 1): limita spre +∞ este 1, deci y = 1.")))
 ];
 
 /* ============================================================
@@ -1038,7 +1089,8 @@ const FIZICA = [
    ################################################################ */
 const MATERII = [
   { nume: "Română",     subiecte: ROMANA },
-  { nume: "Matematică", subiecte: MATEMATICA },
+  { nume: "Matematică", subiecte: MATEMATICA,
+    et: { tab: "Fișa", antet: "FIȘĂ DE TEORIE", rezumat: "TEORIE", reper: "DE REȚINUT", dezvolta: "Exemplu" } },
   { nume: "Fizică",     subiecte: FIZICA }
 ];
 
@@ -1047,6 +1099,11 @@ const MATERII = [
    ################################################################ */
 const COLORI = ["#4f35d6", "#2e6bff", "#12a36e", "#e08a1e", "#c2234d", "#9b3fd1"];
 const stare = { materie: 0, subiect: 0, eseu: 0 };
+
+/* ---- etichetele materiei alese (implicit cele pentru eseuri) ---- */
+function etichete() {
+  return MATERII[stare.materie].et || { tab: "Eseul", antet: "ESEU / TIP DE SUBIECT", rezumat: "REZUMAT", reper: "CITAT / REPER", dezvolta: "De dezvoltat" };
+}
 
 /* ---- taburile principale ---- */
 function randeazaTabsPrincipale() {
@@ -1071,7 +1128,7 @@ function randeazaEseuTabs() {
   const s = MATERII[stare.materie].subiecte[stare.subiect];
   let h = "";
   s.eseuri.forEach(function (e, k) {
-    h += '<button role="tab" aria-selected="' + (k === stare.eseu) + '" onclick="alegeEseu(' + k + ')">Eseul ' + (k + 1) + ' · ' + e.titlu + '</button>';
+    h += '<button role="tab" aria-selected="' + (k === stare.eseu) + '" onclick="alegeEseu(' + k + ')">' + etichete().tab + ' ' + (k + 1) + ' · ' + e.titlu + '</button>';
   });
   document.getElementById("eseuTabs").innerHTML = h;
 }
@@ -1080,7 +1137,7 @@ function randeazaEseuTabs() {
 function randeazaSubiect() {
   const s = MATERII[stare.materie].subiecte[stare.subiect];
   const e = s.eseuri[stare.eseu];
-  let info = '<div class="eseu">ESEU / TIP DE SUBIECT</div><p class="eseu-titlu">' + e.titlu + '</p><div>' + s.truc + '</div>';
+  let info = '<div class="eseu">' + etichete().antet + '</div><p class="eseu-titlu">' + e.titlu + '</p><div>' + s.truc + '</div>';
   if (s.pdf) {
     const pdfuri = Array.isArray(s.pdf) ? s.pdf : [s.pdf];
     pdfuri.forEach(function (fisier, index) {
@@ -1097,9 +1154,9 @@ function randeazaSubiect() {
     carduri += '<details class="card" id="card' + k + '" open style="--c:' + culoare + '">' +
       '<summary><span>' + c.titlu + '</span><span class="eticheta">' + c.eticheta + '</span></summary>' +
       '<div class="card-corp">' +
-        '<div class="eticheta-camp">REZUMAT</div><div>' + c.rezumat + '</div>' +
-        (c.reper ? '<div class="eticheta-camp">CITAT / REPER</div><div class="reper">' + c.reper + '</div>' : '') +
-        (c.dezvolta ? '<div class="dezvolta"><b>De dezvoltat:</b> ' + c.dezvolta + '</div>' : '') +
+        '<div class="eticheta-camp">' + etichete().rezumat + '</div><div>' + c.rezumat + '</div>' +
+        (c.reper ? '<div class="eticheta-camp">' + etichete().reper + '</div><div class="reper">' + c.reper + '</div>' : '') +
+        (c.dezvolta ? '<div class="dezvolta"><b>' + etichete().dezvolta + ':</b> ' + c.dezvolta + '</div>' : '') +
       '</div></details>';
   });
   document.getElementById("chips").innerHTML = chips;
