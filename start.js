@@ -100,3 +100,18 @@ function porneste(id) {
 }
 
 function acasa() { el("app").hidden = true; el("start").hidden = false; window.scrollTo(0, 0); }
+
+/* ---- confeti la răspuns corect ---- */
+document.addEventListener("click", function (ev) {
+  const b = ev.target.closest(".rand button");
+  if (!b || !b.parentNode.lastChild.textContent.startsWith("✅")) return;
+  const r = b.getBoundingClientRect();
+  for (let i = 0; i < 24; i++) {
+    const c = document.createElement("i");
+    c.className = "confeti";
+    c.style.cssText = "left:" + (r.left + r.width / 2) + "px;top:" + r.top + "px;background:" + COLORI[i % COLORI.length] +
+      ";--x:" + (Math.random() * 220 - 110) + "px;--y:" + (Math.random() * 200 - 140) + "px";
+    document.body.appendChild(c);
+    setTimeout(function () { c.remove(); }, 1000);
+  }
+});
