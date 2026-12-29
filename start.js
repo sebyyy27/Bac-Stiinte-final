@@ -1,9 +1,72 @@
 /* Pagina de start, panoul din stânga și uneltele. Se încarcă după app.js. */
 
-/* ---- Subiecte pe ani: adaugi un an copiind linia ---- */
-const ANI_BAC = [
-  { an: 2026, text: "Subiectele și baremele oficiale se găsesc pe portalul Ministerului Educației.", link: "https://subiecte.edu.ro" }
+/* ---- Subiecte BAC: materiile și anii disponibili ---- */
+const interval = function (a, b) { const r = []; for (let an = b; an >= a; an--) r.push(an); return r; };
+const SITE_MINISTER = "https://subiecte.edu.ro";
+const BAC = [
+  ["Română", interval(2014, 2026)],
+  ["Matematică", interval(2007, 2026)],
+  ["Istorie", interval(2012, 2026)],
+  ["Biologie 9-10", interval(2011, 2026)],
+  ["Biologie 11-12", interval(2015, 2026)],
+  ["Fizică", interval(2010, 2026)],
+  ["Informatică", interval(2009, 2026)],
+  ["Logică", interval(2013, 2026).concat(2008)],
+  ["Chimie", interval(2016, 2026)],
+  ["Geografie", interval(2008, 2026)],
+  ["Psihologie", interval(2018, 2026)],
+  ["Sociologie", interval(2018, 2026)],
+  ["Filosofie", interval(2018, 2026)],
+  ["Economie", interval(2018, 2026)]
 ];
+/* Șterge de aici profilurile de care nu ai nevoie */
+const PROFILURI = ["Real", "Uman", "Tehnologic",
+  "Minoritatea maghiară – teoretic real",
+  "Minoritatea maghiară – teoretic umanist",
+  "Minoritatea maghiară – tehnologic"];
+
+/* PDF-urile: completezi când ai lista. Cheia este "Materie|Profil|An".
+   Exemplu de formă: "Materie|Profil|An": "nume-fisier.pdf" */
+const PDF_BAC = {};
+
+let bacMaterie = null, bacProfil = 0;
+
+function randeazaBac() {
+  const buton = function (activ, actiune, nume) {
+    return '<button class="btn"' + (activ ? ' aria-pressed="true"' : '') + ' onclick="' + actiune + '">' + nume + '</button>';
+  };
+  let h = '<p><a class="btn" href="' + SITE_MINISTER + '" target="_blank" rel="noopener">Site-ul oficial al ministerului</a></p>';
+  if (bacMaterie === null) {
+    h += '<div class="grila">' + BAC.map(function (m, i) { return buton(false, "deschideBac(" + i + ")", m[0]); }).join("") + '</div>';
+  } else {
+    const nume = BAC[bacMaterie][0];
+    h += '<h2>Alege profilul</h2><div class="grila profiluri">' +
+      PROFILURI.map(function (p, i) { return buton(i === bacProfil, "alegeProfil(" + i + ")", p); }).join("") +
+      '</div><h2>Alege anul</h2><div class="grila ani">' +
+      BAC[bacMaterie][1].map(function (an) { return buton(false, "alegeAn(" + an + ")", an); }).join("") +
+      '</div><div id="rezultatAn" aria-live="polite"></div>';
+    el("titluView").textContent = "Subiecte BAC: " + nume;
+  }
+  el("v-unealta").innerHTML = h;
+}
+
+function deschideBac(i) {
+  bacMaterie = i; bacProfil = 0;
+  arata("bac");
+  randeazaBac();
+  inchidePeTelefon();
+}
+
+function alegeProfil(i) { bacProfil = i; randeazaBac(); }
+
+function alegeAn(an) {
+  const cheie = BAC[bacMaterie][0] + "|" + PROFILURI[bacProfil] + "|" + an;
+  const titlu = BAC[bacMaterie][0] + ", " + PROFILURI[bacProfil] + ", " + an;
+  el("rezultatAn").innerHTML = '<div class="rand"><p><b>' + titlu + '</b></p>' + (PDF_BAC[cheie]
+    ? '<a class="btn" href="' + encodeURI(PDF_BAC[cheie]) + '" target="_blank" rel="noopener">Deschide PDF</a>'
+    : '<p class="mu">PDF-ul nu este încă adăugat.</p>') + '</div>';
+  el("rezultatAn").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
 
 /* ---- Calendar BAC 2027, sesiunea iunie–iulie ---- */
 const CALENDAR = [
@@ -44,7 +107,13 @@ function meniu() {
     return buton(vedere === "materie" && stare.materie === i, "deschideMaterie(" + i + ")", m.nume);
   }).join("");
   el("listaUnelte").innerHTML = UNELTE.map(function (u) {
-    return buton(vedere === u[0], "deschideUnealta('" + u[0] + "')", u[1]);
+    let h = buton(vedere === u[0], "deschideUnealta('" + u[0] + "')", u[1]);
+    if (u[0] === "bac" && vedere === "bac") {
+      h += '<div class="submeniu">' + BAC.map(function (m, i) {
+        return buton(bacMaterie === i, "deschideBac(" + i + ")", m[0]);
+      }).join("") + '</div>';
+    }
+    return h;
   }).join("");
 }
 
@@ -69,10 +138,8 @@ function deschideMaterie(i) {
 
 function deschideUnealta(id) {
   let h = "";
+  bacMaterie = null;
   if (id === "bac") {
-    h = ANI_BAC.map(function (a) {
-      return '<div class="rand"><p><b>BAC ' + a.an + '</b></p><p>' + a.text + '</p><a class="btn" href="' + a.link + '" target="_blank" rel="noopener">Deschide subiectele</a></div>';
-    }).join("");
   } else if (id === "calendar") {
     h = CALENDAR.map(function (c) { return '<div class="rand"><b>' + c[0] + '</b><br>' + c[1] + '</div>'; }).join("") +
       '<p class="mu">Datele pot fi modificate; verifică pe edu.ro.</p>';
@@ -86,7 +153,7 @@ function deschideUnealta(id) {
   el("v-unealta").innerHTML = h;
   el("titluView").textContent = UNELTE.find(function (u) { return u[0] === id; })[1];
   arata(id);
-  inchidePeTelefon();
+  if (id === "bac") randeazaBac(); else inchidePeTelefon();
 }
 
 function raspunde(b, corect) {
