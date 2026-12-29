@@ -7,14 +7,38 @@
 <meta name="claude:search" content="Site de învățare pentru BAC cu trei materii (Română, Matematică, Fizică). La Română are fișe pe opere cu rezumat, citate și teoria pentru Subiectul II. Aspect cu taburi și carduri colorate, tematică închisă sau deschisă.">
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
+<script src="start.js" defer></script>
 </head>
 
 <body>
+<!-- ===== PAGINA DE START ===== -->
+<section id="start">
+  <header>
+    <h1>BACpack</h1>
+    <p class="motto">Învață organizat. Recapitulează eficient.</p>
+  </header>
+  <nav class="butoane-start">
+    <button onclick="porneste('materie')">Materii</button>
+    <button onclick="porneste('bac')">Subiecte BAC</button>
+    <button onclick="porneste('teste')">Teste</button>
+  </nav>
+</section>
+
+<div id="app" hidden>
+<button class="btn" id="comutator" aria-controls="panou" onclick="panou(document.getElementById('app').classList.contains('inchis'))">✕ Închide</button>
+<nav id="panou">
+  <button class="btn" onclick="acasa()">Pagina de start</button>
+  <h2>Materii</h2>
+  <div id="listaMaterii"></div>
+  <h2>Unelte</h2>
+  <div id="listaUnelte"></div>
+</nav>
+<div id="continut">
 <main>
+<h1 id="titluView"></h1>
 
-<!-- ===== ANTET ===== -->
-<h1>BACpack</h1>
-
+<div id="v-unealta" hidden></div>
+<div id="v-materie">
 <!-- ===== TABURI PRINCIPALE (se completează din JS) ===== -->
 <div class="tabs-principale" id="tabsPrincipale"></div>
 
@@ -36,6 +60,8 @@
 
 <!-- ===== CARDURILE ===== -->
 <div id="carduri"></div>
+
+</div>
 
 <!-- ===== SUBSOL: DESPRE, CONTACT, NOTE ===== -->
 <footer class="subsol" id="contact">
@@ -67,5 +93,7 @@
 </footer>
 
 </main>
+</div>
+</div>
 </body>
 </html>
